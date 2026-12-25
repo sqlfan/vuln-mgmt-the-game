@@ -1,48 +1,86 @@
-# Vuln Management: Secure The Business
+# Vulnerability Management: The Game
 
-**Vuln Management** is a turn-based resource management simulation game where you step into the shoes of a Security Engineer / CISO. Your mission is to balance the demanding pressure of business objectives against the rising tide of cybersecurity threats.
+You run security for a growing company. New vulnerabilities turn up every two weeks, your team never has enough time, and the business still expects its work done. What do you fix first, what do you leave open, and what do you invest in?
 
-## 🎮 Gameplay Overview
+This is a free, turn-based strategy game that runs in your browser. There is nothing to install and no account to create.
 
-Each turn represents a **Sprint** (2 weeks). You have a limited amount of **Capacity** (Action Points) to spend on competing priorities.
+| Version | Play | Best for |
+| :--- | :--- | :--- |
+| **v2: This Time It's Critical** (2026) | **[Play v2](https://sqlfan.github.io/vuln-mgmt-the-game/v2/)** | Most people. Has a guided tutorial, more realistic choices, and a review of how you did |
+| **v1: Secure The Business** (the original) | [Play v1](https://sqlfan.github.io/vuln-mgmt-the-game/) | A quicker, simpler game, or seeing where it started |
 
-### Core Resources
+**New to security?** Start v2 and choose *Your First 90 Days*. It teaches one idea at a time and assumes no security knowledge.
 
-* **Business Health (HP):** Represents system uptime and integrity. If this hits 0, the system is compromised and you lose.
-* **Business Output (Score):** Represents value delivered to the company. Earn points by shipping features and completing work items.
-* **Capacity:** Your team's bandwidth. Used to patch, build, train, or automate.
+## What is vulnerability management?
 
-### The Threats 🛡️
+All software has flaws, and some of them let attackers in. Vulnerability management is the ongoing work of finding those flaws, deciding which matter most, and fixing them before someone uses them.
 
-* **CVEs (Vulnerabilities):** These spawn randomly. Each has a CVSS score (Severity).
-  * **SLA Timers:** You have a specific number of days to patch based on severity (e.g., Criticals = 7 days).
-  * **Breach:** If a CVE goes overdue, it deals double damage.
-  * **Zero-Days:** Some threats appear without a patch available. You must survive until the vendor releases a fix.
-* **Mandatory Work Items:** Blue cards represent business requirements (Audits, Upgrades). These **MUST** be completed in the current sprint or you face heavy penalties.
+The hard part is that there are always more flaws than time. Teams have to weigh how severe a flaw is, how exposed it is, how long it has been open, and what else the business needs that week. This game is about those trade-offs.
 
-### Strategic Actions
+## Version 2: This Time It's Critical
 
-* **Patch:** Remove a vulnerability permanently.
-* **Exception (Defer):** Stop the clock on a vulnerability. Costs 1 Capacity/Sprint to maintain. **Risk:** Significantly increases the chance of a random Malicious Exploit event.
-* **Build Features:** Convert remaining capacity into Business Output. **Risk:** Increases the spawn rate of bugs/vulnerabilities in the next sprint.
-* **Train Team:** Permanently reduces the rate at which new vulnerabilities appear.
-* **Automate:** Permanently reduces the capacity cost of patching.
+Each turn is a two-week sprint. You have 12 units of team time to split between required work, fixing flaws, and investing in your team. Run out of the company's Trust and you're out of a job.
 
-## 🕹️ Game Modes
+**What you'll deal with**
 
-1. **Standard Operation:** Survive 365 Days (26 Sprints). Reach the end to win.
-2. **Endless Defense:** Play until your infrastructure is compromised. High score run.
+- **Deadlines are not safety.** A deadline says when a fix is expected. Any open flaw can be attacked, and the odds climb every sprint, faster if it faces the internet.
+- **Patching a container is not fixing the image.** Patch only the running container and the flaw can come back. Rebuild the image and deploy it to fix the problem at its source.
+- **Sometimes there is no fix yet.** Accept the risk, or add a mitigation to make an attack less likely while you wait for the vendor.
+- **Planning ahead pays.** Ask to accept a risk before it is due and approval is ready in time. Rush it and it costs you more Trust.
+- **Investment compounds.** Training prevents flaws in your own code. Automation finds unrecorded systems, speeds up patching, and rebuilds images for you.
 
-## 🚀 Getting Started
+You can view your open flaws by due date, severity, exposure, age, or location, and the in-game manual includes a glossary that matches the game's plain wording to the terms professionals use.
 
-### Prerequisites
+**Game modes**
 
-* Node.js (v18+)
-* npm
+| Mode | Length | Goal |
+| :--- | :--- | :--- |
+| Your First 90 Days | 6 sprints | Learn the game with a guided tutorial |
+| Standard | 26 sprints | Keep the company's trust for a full year |
+| Endless | No limit | See how long you can last as it gets harder |
 
-### Installation
+Runs of three sprints or more end with a graded review of your decisions. Security incidents are listed but not graded, because when attackers strike is partly luck.
 
-1. Clone the repository:
-   ```bash
-   git clone [https://github.com/YOUR_USERNAME/vuln-mgmt-the-game.git](https://github.com/YOUR_USERNAME/vuln-mgmt-the-game.git)
-   cd vuln-mgmt-the-game
+## Version 1: Secure The Business
+
+The original game has the same core idea with fewer moving parts. Spend your capacity on mandatory work, patches, training, automation, or new features, and keep your Business Health above zero.
+
+- **Patch** a vulnerability to remove it, if the vendor has released a fix.
+- **File an exception** to stop its clock. This ties up capacity every sprint and raises the chance of an exploit.
+- **Build features** to turn spare capacity into score, at the risk of adding more vulnerabilities.
+- **Train and automate** to slow new vulnerabilities and make patching cheaper.
+
+Play *Standard Operation* (26 sprints) or *Endless Defense* (until you are compromised).
+
+## Is it realistic?
+
+It is a simplified model, meant for learning and discussion. The trade-offs are real, but the numbers are tuned to make a good game. The company, systems, and vulnerabilities are made up, including the CVE numbers, so please don't use it as a guide for setting real deadlines or policy.
+
+## Privacy
+
+There are no accounts, and neither game has any tracking code. v2 saves your best scores only in your own browser and loads nothing from other sites. v1 loads its styling from the Tailwind CDN. Both are hosted on GitHub Pages.
+
+## For developers
+
+| Path | What it is |
+| :--- | :--- |
+| `public/v2/index.html` | All of v2 in one file: plain HTML, CSS, and JavaScript, with no dependencies |
+| `src/`, `index.html` | v1, built with React and Vite |
+| `.github/workflows/main.yml` | Builds and publishes the site on every push to `main` |
+
+**Run v2:** download `public/v2/index.html` and open it in a browser.
+
+**Run v1:** you need [Node.js](https://nodejs.org/) 18 or later.
+
+```bash
+git clone https://github.com/sqlfan/vuln-mgmt-the-game.git
+cd vuln-mgmt-the-game
+npm install
+npm run dev
+```
+
+Then open the address shown in the terminal.
+
+## Feedback
+
+Found a bug, or something that doesn't match how it works in practice? [Open an issue](https://github.com/sqlfan/vuln-mgmt-the-game/issues). Please say which version you were playing.
