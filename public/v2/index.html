@@ -289,6 +289,213 @@
     .intro-playing .intro-title { animation: introShake 0.35s linear 5.25s; }
     .intro-playing .intro-subtitle { animation: introSlam 0.3s ease-out 5.6s backwards; }
     .intro-playing .intro-tagline { animation: introFade 0.4s ease-out 6.1s backwards; }
+    /* Scenario cards and the note on the first day */
+    .scenario-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .scenario-note {
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      border: 1px solid #374151;
+      border-top: 4px solid var(--tone);
+      border-radius: 12px;
+      background: #111827;
+      font-size: 16px;
+      line-height: 1.55;
+      color: #d1d5db;
+    }
+    .scenario-note h1, .scenario-note h2 {
+      font-size: 22px;
+      line-height: 1.25;
+      font-weight: 800;
+      color: #fff;
+    }
+    .scenario-note p {
+      margin-top: 6px;
+    }
+    .scenario-note ul {
+      margin: 12px 0 0;
+      padding-left: 20px;
+      list-style: disc;
+    }
+    .scenario-note li::marker {
+      color: var(--tone);
+    }
+    .scenario-note blockquote {
+      margin: 10px 0 4px;
+      font-size: 19px;
+      font-style: italic;
+      line-height: 1.45;
+      color: #fff;
+    }
+    .scenario-note cite {
+      display: block;
+      font-size: 15px;
+      font-style: normal;
+      color: var(--tone);
+    }
+    .scenario-go {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 16px;
+      margin-top: auto;
+      padding-top: 16px;
+    }
+    .sr-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    /* Where the team's time went, on the end screen */
+    .time-bar {
+      display: flex;
+      gap: 2px;
+      height: 22px;
+      margin-top: 12px;
+    }
+    .time-bar span:first-child { border-radius: 4px 0 0 4px; }
+    .time-bar span:last-child { border-radius: 0 4px 4px 0; }
+    .time-key {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 24px;
+      margin-top: 10px;
+      font-size: 16px;
+      color: #d1d5db;
+    }
+    .time-key strong {
+      color: #fff;
+    }
+    .time-dot {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      margin-right: 8px;
+      border-radius: 3px;
+    }
+    /* Two options compared, in a tutorial lesson */
+    .tutorial-choices {
+      margin: 14px 0 6px;
+    }
+    .tutorial-choices h2 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #fcd34d;
+    }
+    .tutorial-choices dl {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      gap: 12px 28px;
+      margin: 6px 0 0;
+    }
+    .tutorial-choices dt {
+      font-size: 17px;
+      font-weight: 600;
+      color: #fff;
+    }
+    .tutorial-choices dd {
+      margin: 2px 0 0;
+      font-size: 16px;
+      line-height: 1.5;
+      color: #d1d5db;
+    }
+    /* Time available against time needed, above the flaw list */
+    .time-summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+      gap: 10px 24px;
+      margin: 0 0 16px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: #111827;
+    }
+    .time-summary dt {
+      font-size: 15px;
+      color: #d1d5db;
+    }
+    .time-summary dd {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .time-summary dd.short {
+      color: #f87171;
+    }
+    @media (max-width: 640px) {
+      .time-summary > div {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+      }
+      .time-summary { gap: 6px; }
+      .time-summary dd { font-size: 17px; text-align: right; }
+    }
+    /* Undo and Next Sprint, stacked on a phone */
+    .action-buttons {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .undo-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 176px;
+      min-height: 52px;
+      padding: 4px 12px;
+      border: 2px solid #6b7280;
+      border-radius: 8px;
+      font-size: 17px;
+      line-height: 1.25;
+      color: #f3f4f6;
+    }
+    .undo-btn:hover:not(:disabled) {
+      border-color: #d1d5db;
+    }
+    .undo-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .undo-btn span {
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 14px;
+      color: #d1d5db;
+    }
+    @media (max-width: 900px) {
+      .undo-btn { width: 110px; min-height: 44px; }
+      .undo-btn span { display: none; }
+    }
+    @media (max-width: 640px) {
+      .action-buttons { flex-direction: column-reverse; align-items: stretch; gap: 6px; }
+      .undo-btn { width: auto; }
+    }
+    /* Long values in the review wrap on a phone, so the page doesn't get wider than the screen */
+    @media (max-width: 640px) {
+      .review-value { flex-shrink: 1; max-width: 55%; }
+      .review-value > :last-child { flex-shrink: 0; }
+    }
+    .confirmed-work {
+      margin-top: 10px;
+      font-size: 16px;
+      color: #d1d5db;
+    }
+    .confirmed-work strong {
+      color: #fff;
+    }
     /* "View by" buttons above the flaw list */
     .view-bar {
       display: flex;
@@ -371,6 +578,50 @@
     .trend-cursor-line.hidden, .trend-cursor-dot.hidden, .trend-tip.hidden {
       display: none;
     }
+    /* Flaws opened and closed, a pair of bars for each sprint */
+    .flow-plot {
+      display: flex;
+      background: linear-gradient(#1f2937, #1f2937) 0 0 / 100% 1px no-repeat, linear-gradient(#1f2937, #1f2937) 0 50% / 100% 1px no-repeat, linear-gradient(#4b5563, #4b5563) 0 100% / 100% 1px no-repeat;
+    }
+    .flow-sprint {
+      flex: 1 1 0;
+      min-width: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 2px;
+      padding: 0 4px;
+      border-radius: 4px;
+    }
+    .flow-sprint.active {
+      background: rgba(156, 163, 175, 0.18);
+    }
+    .flow-bar {
+      flex: 1 1 0;
+      min-width: 0;
+      max-width: 14px;
+      border-radius: 3px 3px 0 0;
+    }
+    @media (max-width: 900px) {
+      .flow-sprint { gap: 0; padding: 0 1px; border-radius: 0; }
+      .flow-bar { border-radius: 1px 1px 0 0; }
+    }
+    .flow-bar.opened, .flow-key .opened { background: #e76624; }
+    .flow-bar.closed, .flow-key .closed { background: #338ced; }
+    .flow-key {
+      display: inline-flex;
+      gap: 16px;
+    }
+    .flow-key > span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .flow-key i {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+    }
     /* Tooltip for BUSINESS CRITICAL badge */
     .has-tooltip {
       position: relative;
@@ -431,16 +682,28 @@
         <div class="p-3.5 rounded-xl bg-gray-800/60 border border-gray-700/70">
           <h3 class="font-bold text-cyan-400 text-sm uppercase tracking-wider font-mono mb-1.5">How to Play</h3>
           <p class="text-sm text-gray-300">
-            You run security for a growing company. Each sprint is two weeks, and your team has a fixed amount of <span class="font-mono text-white">time</span>. Spend it on required work, fixing flaws, or investing in your team. Then press Next Sprint. Each sprint adds the Trust you finish it with to your score, so lasting longer and keeping Trust high both count. The run ends if the company's <span class="font-mono text-white">Trust</span> in you reaches 0.
+            You run security for a growing company. Each sprint is two weeks, and your team has a fixed amount of <span class="font-mono text-white">time</span>. Spend it on required work, fixing flaws, or investing in your team. Then press Next Sprint. A <span class="font-mono text-white">finding</span> is a flaw that someone has found in one of your systems. New ones come in all the time, and you see them together when you plan the next sprint. Each sprint adds the Trust you finish it with to your score, so lasting longer and keeping Trust high both count. The run ends if the company's <span class="font-mono text-white">Trust</span> in you reaches 0.
           </p>
           <p class="text-sm text-gray-300 mt-2">
             The bar at the bottom shows the Trust you will lose by ending the sprint. Random attacks are not included. Anything under <span class="font-mono text-red-300">Due this sprint</span> costs Trust unless you fix it or accept the risk first.
           </p>
           <p class="text-sm text-gray-300 mt-2">
-            A deadline says when a fix is expected, not how safe the flaw is. When two flaws have the same severity, look at the factors on each card: whether it is <span class="font-mono text-rose-300">internet-facing</span>, whether a fix exists, how long it has been open, and how many findings share its image.
+            <span class="font-mono text-white">Undo</span> takes back your last action. Press it again to go back further, as far as the start of the sprint. Once you press Next Sprint, what you did is final.
+          </p>
+          <p id="manual-cvss" class="text-sm text-gray-300 mt-2">
+            The number on each finding is its <span class="font-mono text-white">CVSS</span> score. The Common Vulnerability Scoring System is the industry's standard way to rate how severe a flaw is, from 0 to 10: Low is under 4, Medium is 4 to 6.9, High is 7 to 8.9, and Critical is 9 and up. It says how bad an attack could be, not how likely one is.
           </p>
           <p class="text-sm text-gray-300 mt-2">
-            Once you have four or more open flaws, use View by to group them by due date, severity, exposure, age, or location. It only changes how the list is arranged, so switch as often as you like.
+            A deadline says when a fix is expected, not how safe the flaw is. When two findings have the same severity, look at the factors on each card: whether it is <span class="font-mono text-rose-300">internet-facing</span>, whether a fix exists, how long it has been open, and how many findings share its image.
+          </p>
+          <p class="text-sm text-gray-300 mt-2">
+            The figures above the list of findings compare <span class="font-mono text-cyan-300">the time you have left</span> with the time your findings need. Fixing, training, automation, and required work all share that time, so deciding what to fix now and what to leave is up to you. Flaws that are internet-facing or have been open the longest are the likeliest to be attacked, even if their severity is low. An accepted risk that now has a fix costs more Trust the longer it waits. The business confirms one task for next sprint, and anything else it wants arrives as a surprise.
+          </p>
+          <p class="text-sm text-gray-300 mt-2">
+            Once you have four or more open findings, use View by to group them by due date, severity, exposure, age, or location. It only changes how the list is arranged, so switch as often as you like.
+          </p>
+          <p class="text-sm text-gray-300 mt-2">
+            Scenarios are full years with a difficult start, such as an inherited backlog or a merger. Findings you take over have an agreed deadline, but they have been open a long time, so an attack is likelier.
           </p>
         </div>
         <div id="quick-reference" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
@@ -461,7 +724,7 @@
             Flaws in base images and third-party software sometimes have no fix from the vendor yet. This affects <span class="font-mono text-cyan-300">40%</span> of High and Critical flaws and <span class="font-mono text-cyan-300">15%</span> of Medium ones, and lasts 1 or 2 sprints. The deadline keeps running while you wait.
           </p>
           <p class="text-sm text-gray-300 mt-2">
-            <span class="font-mono text-purple-300">Accept risk</span> pauses the deadline. It costs <span class="font-mono text-red-400">1 Trust, then 2, then 3&hellip;</span> each sprint. The flaw stays open, so the chance of an attack keeps climbing. Stopping and starting again does not reset the price.
+            <span class="font-mono text-purple-300">Accept risk</span> pauses the deadline. It costs <span class="font-mono text-red-400">1 Trust, then 2, then 3&hellip;</span> each sprint, and rises twice as fast if a fix exists. The flaw stays open, so the chance of an attack keeps climbing. Stopping and starting again does not reset the price.
           </p>
         </div>
         <div class="p-3.5 rounded-xl bg-teal-950/25 border border-teal-700/50">
@@ -479,7 +742,7 @@
         <div class="p-3.5 rounded-xl bg-red-950/30 border border-red-900/60">
           <h3 class="font-bold text-red-400 text-sm uppercase tracking-wider font-mono mb-1.5">Incidents &amp; Monitoring Alerts</h3>
           <p class="text-sm text-gray-300">
-            Every open flaw, due or not, adds to the chance of an AI-powered attack at the end of the sprint. A successful attack is a <span class="font-mono text-red-300">security incident</span>: it costs Trust right away and shortens that flaw's deadline. </p>
+            Every open finding, due or not, adds to the chance of an AI-powered attack at the end of the sprint. A successful attack is a <span class="font-mono text-red-300">security incident</span>: it costs Trust right away and shortens that finding's deadline. </p>
           <p id="manual-attack-risk" class="text-sm text-gray-300 mt-2"></p>
           <p id="manual-requests" class="text-sm text-gray-300 mt-2"></p>
           <p id="manual-mitigation" class="text-sm text-gray-300 mt-2"></p>
@@ -487,7 +750,7 @@
             If there is no attack, there is a <span class="font-mono text-white">25%</span> chance that monitoring spots <span class="font-mono text-amber-300">targeted scanning</span> for a Low or Medium flaw, which shortens its deadline too.
           </p>
           <p class="text-sm text-gray-300 mt-2">
-            Close the flaw in the very next sprint to earn <span class="font-mono text-emerald-300">+2 Trust</span>. Miss that deadline and it costs Trust again.
+            Close the finding in the very next sprint to earn <span class="font-mono text-emerald-300">+2 Trust</span>. Miss that deadline and it costs Trust again.
           </p>
         </div>
         <div class="p-3.5 rounded-xl bg-purple-950/30 border border-purple-900/60">
@@ -500,17 +763,32 @@
           <div class="p-3.5 rounded-xl bg-cyan-950/25 border border-cyan-900/50">
             <h3 class="font-bold text-cyan-300 text-sm uppercase tracking-wider font-mono mb-1.5">Automation (3 steps)</h3>
             <p class="text-sm text-gray-300">Costs <span class="font-mono text-white">6 time</span> per step and starts working next sprint.</p>
+            <p class="text-sm text-gray-300 mt-2">A <span class="text-white font-semibold">golden image</span> is the approved, hardened image your teams build from. The pipeline keeps it up to date, so fixes reach every image built on it.</p>
             <ul id="manual-automation" class="mt-2 space-y-1 text-sm font-mono text-gray-400"></ul>
           </div>
           <div class="p-3.5 rounded-xl bg-emerald-950/25 border border-emerald-900/50">
             <h3 class="font-bold text-emerald-300 text-sm uppercase tracking-wider font-mono mb-1.5">Training (4 steps)</h3>
-            <p class="text-sm text-gray-300">Paid <span class="font-mono text-white">3 time</span> per click. Each course reduces flaws in <span class="font-mono text-emerald-300">your own code</span>. It can't help with base images or third-party software.</p>
+            <p class="text-sm text-gray-300">Each session takes <span class="font-mono text-white">3 time</span>. Most courses need two, because only half the team can attend at once, and they start working when the last session is done. You can spread sessions over several sprints, or run both in one. Each course reduces flaws in <span class="font-mono text-emerald-300">your own code</span>. It can't help with base images or third-party software.</p>
+            <p class="text-sm text-gray-300 mt-2">The <span class="text-white font-semibold">OWASP Top 10</span> is a well-known list of the most serious web application risks, from the Open Worldwide Application Security Project.</p>
             <ul id="manual-training" class="mt-2 space-y-1 text-sm font-mono text-gray-400"></ul>
           </div>
         </div>
         <div class="p-3.5 rounded-xl bg-gray-800/60 border border-gray-700/70">
           <h3 class="font-bold text-cyan-400 text-sm uppercase tracking-wider font-mono mb-1.5">What the Professionals Say</h3>
           <dl id="manual-glossary" class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 text-sm text-gray-300"></dl>
+        </div>
+        <div id="manual-ids" class="p-3.5 rounded-xl bg-gray-800/60 border border-gray-700/70">
+          <h3 class="font-bold text-cyan-400 text-sm uppercase tracking-wider font-mono mb-1.5">Reading an ID</h3>
+          <p class="text-sm text-gray-300">Open Technical details on a finding to see its IDs. Which ones it has depends on where the flaw came from.</p>
+          <ul class="mt-2 space-y-1 text-sm text-gray-300">
+            <li><span class="text-white font-semibold">CVE (Common Vulnerabilities and Exposures):</span> one specific, publicly known vulnerability, in a product other people use too.</li>
+            <li><span class="text-white font-semibold">GHSA (GitHub Security Advisory):</span> an advisory from the GitHub Advisory Database, which covers open-source packages. Many have a matching CVE.</li>
+            <li><span class="text-white font-semibold">CWE (Common Weakness Enumeration):</span> a type of weakness, such as SQL injection. It describes the kind of mistake, not one flaw.</li>
+            <li><span class="text-white font-semibold">Scanner ID:</span> the number a scanning tool gives to one of its own checks. Every tool numbers them differently, and one check can cover several CVEs.</li>
+            <li><span class="text-white font-semibold">APP number:</span> your own tracking number. Flaws in your own code don't get a CVE, because nobody else runs it.</li>
+          </ul>
+          <p class="text-sm text-gray-300 mt-2">In industry, though not in this game, you'll also see the <span class="text-white font-semibold">vendor advisory:</span> a notice from the software's maker that says which update fixes the flaw. One advisory can cover several CVEs.</p>
+          <p class="text-sm text-gray-300 mt-2">The CWE types are real. All the other IDs in the game are made up, so looking one up won't find anything.</p>
         </div>
       </div>
       <div class="px-5 py-3 border-t border-gray-800 bg-gray-950/60 flex justify-end">
@@ -574,6 +852,7 @@
     const CVE_GROWTH_PER_SPRINT = 0.35;  // Added to the base CVE spawn count each sprint
     const EXCEPTION_TRUST_COST = 1;  // First sprint of an exception
     const EXCEPTION_TRUST_STEP = 1;  // Added for each sprint the CVE has already spent excepted
+    const AVOIDABLE_TRUST_STEP = 1;  // ...and this much again for each of those sprints when a fix already existed
     const DAMAGE_MULTIPLIER = 1.5;
     const EXTERNAL_THREAT_MULTIPLIER = 1.5;
     const SLA_BREACH_PENALTY_MULTIPLIER = 2.0;
@@ -611,8 +890,97 @@
       { name: 'Enterprise Multi-Region Failover Drill', category: 'Business', plain: 'Rehearse switching to a backup location' },
       { name: 'Partner Webhook Delivery SLA Overhaul', category: 'Business', plain: 'Make partner notifications more reliable' },
       { name: 'Checkout Latency Optimization', category: 'Business', plain: 'Make checkout faster' },
-      { name: 'Self-Serve Tenant Onboarding Workflow', category: 'Business', plain: 'Let new customers sign up on their own' }
+      { name: 'Self-Serve Tenant Onboarding Workflow', category: 'Business', plain: 'Let new customers sign up on their own' },
+      // More of everything, so a year rarely repeats itself
+      { name: 'Single Sign-On Rollout for HR Tools', category: 'Security', plain: 'Give staff one login for HR systems' },
+      { name: 'Data Retention Policy Enforcement', category: 'Security', plain: 'Delete customer data we no longer need' },
+      { name: 'Departing Employee Access Removal', category: 'Security', plain: 'Close the accounts of people who have left' },
+      { name: 'Privileged Session Recording Setup', category: 'Security', plain: 'Record what administrators do on key systems' },
+      { name: 'Cyber Insurance Renewal Evidence', category: 'Security', plain: 'Collect proof for our insurance renewal' },
+      { name: 'Shared Mailbox Credential Cleanup', category: 'Security', plain: 'Stop sharing one password for the team inbox' },
+      { name: 'Phishing Simulation Campaign', category: 'Security', plain: 'Send staff a practice phishing email' },
+      { name: 'Visitor Badge System Integration', category: 'Security', plain: 'Connect visitor badges to the door system' },
+      { name: 'Mainframe Batch Job Retirement', category: 'Modernization', plain: 'Retire an ancient overnight job' },
+      { name: 'Message Queue Cluster Expansion', category: 'Modernization', plain: 'Give our messaging system more room' },
+      { name: 'DNS Provider Consolidation', category: 'Modernization', plain: 'Manage all our web addresses in one place' },
+      { name: 'Feature Flag Cleanup', category: 'Modernization', plain: 'Remove old on/off switches from the code' },
+      { name: 'Automated Test Suite Stabilization', category: 'Modernization', plain: 'Fix the tests that fail at random' },
+      { name: 'Office Network Switch Replacement', category: 'Modernization', plain: 'Replace aging network equipment in the office' },
+      { name: 'Data Warehouse Storage Tiering', category: 'Modernization', plain: 'Move old data to cheaper storage' },
+      { name: 'Service Catalog & Ownership Mapping', category: 'Modernization', plain: 'Work out which team owns which system' },
+      { name: 'Backup Restore Validation', category: 'Modernization', plain: 'Prove that our backups actually work' },
+      { name: 'Legacy Browser Support Removal', category: 'Modernization', plain: 'Stop supporting a very old web browser' },
+      { name: 'Regional Tax Calculation Update', category: 'Business', plain: 'Get sales tax right in three new regions' },
+      { name: 'Loyalty Points Ledger Migration', category: 'Business', plain: 'Move customers\' reward points to a new system' },
+      { name: 'Executive KPI Dashboard Build', category: 'Business', plain: 'Build a dashboard for the executives' },
+      { name: 'Invoice Template Rebrand', category: 'Business', plain: 'Put the new logo on our invoices' },
+      { name: 'Email Preference Center', category: 'Business', plain: 'Let customers choose which emails they get' },
+      { name: 'Subscription Pause & Resume Feature', category: 'Business', plain: 'Let customers pause their subscription' },
+      { name: 'Holiday Traffic Load Test', category: 'Business', plain: 'Check we can handle the holiday rush' },
+      { name: 'Accessibility Audit Remediation', category: 'Business', plain: 'Make the website easier for everyone to use' },
+      { name: 'Multi-Currency Price Display', category: 'Business', plain: 'Show prices in customers\' own currencies' },
+      { name: 'Shipping Label Integration Refresh', category: 'Business', plain: 'Reconnect with our delivery company' },
+      { name: 'Customer Data Export Tool', category: 'Business', plain: 'Let customers download their own data' },
+      { name: 'In-App Feedback Widget', category: 'Business', plain: 'Let customers send feedback from the app' }
     ];
+    // Who is asking for each piece of required work. The business has its own priorities, and says so.
+    const WORK_REQUESTS = {
+      'Q-End Compliance Evidence Export': ['Audit', 'We need it by Friday. We always need it by Friday.'],
+      'SOC 2 Access Review Recertification': ['Audit', 'Why does the intern have admin?'],
+      'Customer SSO SAML Cert Rotation': ['Customer Support', 'It expires soon. We found out from a customer.'],
+      'Zero-Trust Micro-Segmentation Rollout': ['Operations', 'Everything can talk to everything. Even the printer.'],
+      'Database Encryption-at-Rest Upgrade': ['Legal', 'We already told customers it was encrypted.'],
+      'PCI-DSS Firewall Rule Audit': ['Finance', 'The card companies would like a word.'],
+      'Third-Party Vendor Security Questionnaire': ['Procurement', 'We signed the contract yesterday. Is that a problem?'],
+      'Incident Response Tabletop Remediation': ['Operations', 'In the drill, nobody could find the phone number.'],
+      'Legacy TLS 1.1 Deprecation Cutover': ['Partnerships', 'Only one partner still uses it. The big one.'],
+      'KMS Master Key Annual Rotation': ['Audit', 'Annual means every year, apparently.'],
+      'Audit Log Immutable Retention Hook': ['Legal', 'Please keep everything forever. Except the group chat.'],
+      'Mobile App Certificate Pinning Update': ['Mobile team', 'The release is tomorrow. Surprise!'],
+      'Cloud IAM Least-Privilege Cleanup': ['Finance', 'Who is paying for all these accounts?'],
+      'Kubernetes Cluster Minor Version Upgrade': ['Platform team', 'Our version is older than some of our staff.'],
+      'Database Engine Major Version Migration': ['Platform team', 'Support ends this month. We did mention it.'],
+      'API Gateway Traffic Router Modernization': ['Engineering', 'The person who understood it has left.'],
+      'Legacy Monolith Service Decomposition': ['Engineering', 'It has one file. It has 40,000 lines.'],
+      'CI Build Cache & Pipeline Optimization': ['Engineering', 'We have run out of things to do during builds.'],
+      'Observability Telemetry Collector Upgrade': ['Operations', 'The dashboard is green. It has been unplugged since May.'],
+      'Production API Rate-Limit Migration': ['Product', 'One customer is calling us nine million times a day.'],
+      'Billing Pipeline Invoice Refactor': ['Finance', 'We billed someone for negative four dollars.'],
+      'Enterprise Multi-Region Failover Drill': ['Sales', 'We promised this in the contract. Can we do it?'],
+      'Partner Webhook Delivery SLA Overhaul': ['Partnerships', 'They say our messages arrive "eventually".'],
+      'Checkout Latency Optimization': ['Sales', 'Customers are aging at the checkout.'],
+      'Self-Serve Tenant Onboarding Workflow': ['Marketing', 'The campaign is live. The sign-up page is not.'],
+      'Single Sign-On Rollout for HR Tools': ['Human Resources', 'People keep emailing us their passwords.'],
+      'Data Retention Policy Enforcement': ['Legal', 'If we don\'t have it, nobody can ask us for it.'],
+      'Departing Employee Access Removal': ['Human Resources', 'Some of them are still in the group chat.'],
+      'Privileged Session Recording Setup': ['Audit', 'We trust everyone. We would just like to watch.'],
+      'Cyber Insurance Renewal Evidence': ['Finance', 'The form has 214 questions. We guessed the first 12.'],
+      'Shared Mailbox Credential Cleanup': ['Customer Support', 'It\'s on the whiteboard. The whiteboard is in our team photo.'],
+      'Phishing Simulation Campaign': ['Human Resources', 'Please don\'t promise free pizza again. People were upset.'],
+      'Visitor Badge System Integration': ['Facilities', 'Someone called "Test Visitor" has been here since March.'],
+      'Mainframe Batch Job Retirement': ['Finance', 'It runs at 3 a.m. Nobody knows what it does. It must not stop.'],
+      'Message Queue Cluster Expansion': ['Operations', 'It isn\'t slow. It\'s thoughtful.'],
+      'DNS Provider Consolidation': ['Platform team', 'It\'s always DNS. We\'d at least like to know which DNS.'],
+      'Feature Flag Cleanup': ['Engineering', 'One is called TEMP_DO_NOT_SHIP. It shipped in 2019.'],
+      'Automated Test Suite Stabilization': ['Engineering', 'We just press the button until it passes.'],
+      'Office Network Switch Replacement': ['Facilities', 'It\'s under the coffee machine. It has been for years.'],
+      'Data Warehouse Storage Tiering': ['Finance', 'Why are we paying to keep 2014?'],
+      'Service Catalog & Ownership Mapping': ['Engineering', 'Three teams own it. They all think it\'s one of the others.'],
+      'Backup Restore Validation': ['Operations', 'We back up every night. We have never tried the other direction.'],
+      'Legacy Browser Support Removal': ['Engineering', 'There is one user left. They have asked us not to change anything.'],
+      'Regional Tax Calculation Update': ['Finance', 'Two of them share a street. They don\'t share a tax rate.'],
+      'Loyalty Points Ledger Migration': ['Marketing', 'One customer has four billion points. We\'d like to discuss that too.'],
+      'Executive KPI Dashboard Build': ['Finance', 'Everyone agrees on the numbers. Nobody agrees on the colors.'],
+      'Invoice Template Rebrand': ['Marketing', 'It\'s the old logo, but more confident.'],
+      'Email Preference Center': ['Legal', 'At the moment, unsubscribing subscribes you.'],
+      'Subscription Pause & Resume Feature': ['Product', 'Right now their only option is to leave.'],
+      'Holiday Traffic Load Test': ['Sales', 'Last year the website took the holidays off too.'],
+      'Accessibility Audit Remediation': ['Customer Support', 'The button is there. It\'s white on white.'],
+      'Multi-Currency Price Display': ['Sales', 'Someone paid 900 yen for the enterprise plan.'],
+      'Shipping Label Integration Refresh': ['Operations', 'Everything is going to the same address. It isn\'t a customer\'s.'],
+      'Customer Data Export Tool': ['Legal', 'We have 30 days to send it. This is day 26.'],
+      'In-App Feedback Widget': ['Product', 'We would love honest feedback. Within reason.']
+    };
     // Chance per sprint of an attack through one open flaw. Severity plays no part: it sets the damage.
     const ATTACK_RISK = {
       start: 0.02,             // Any open flaw
@@ -621,7 +989,7 @@
 
       max: 0.95
     };
-    const ACCEPTANCE_REVIEWS_PER_SPRINT = 2; // Early acceptance requests the approvers can review
+
     const RUSH_TRUST_COST = 2;        // Extra Trust, once, for accepting a due flaw you had time to plan for
     const NO_PLAN_TRUST_COST = 3;     // Extra Trust per sprint for accepting a flaw with no fix and no mitigation plan
     const MITIGATION_COST = 1;        // Cap to accept a risk with a mitigation plan
@@ -636,7 +1004,7 @@
     const OWASP_PREVENTED_PER_SPRINT = 1;       // Training 1: flaws in your code that never appear
     const THREAT_MODEL_INTERNAL_CHANCE = 0.50;  // Training 2: chance that an internet-facing flaw in your code is internal instead
     const THREAT_MODEL_DAMAGE_MULTIPLIER = 0.50; // ...and Trust lost to attacks through your code
-    const CODE_REVIEW_CVSS_REDUCTION = 2.0;     // Training 3: off every new flaw in your code; Criticals never ship
+    const CODE_REVIEW_CVSS_REDUCTION = 2.0;     // Training 3: off every new flaw in your code; Criticals and Lows never ship
     const CHAMPION_FIXES_PER_SPRINT = 1;        // Training 4: Low or Medium flaws in your code fixed for free
     const BASE_REINTRO_CHANCE = 0.18; // Per container patched in place, per sprint
 
@@ -648,20 +1016,21 @@
     const AUTOMATION_TREE = [
       { id: 'asset_mgmt', name: 'Asset Management', short: 'Asset Management', cost: 6, benefit: 'Hidden flaws show up at once, and fixed flaws come back half as often' },
       { id: 'auto_patch', name: 'Automated Patching', short: 'Automated Patching', cost: 6, benefit: `Every fix takes ${AUTO_PATCH_DISCOUNT} less time (minimum 1)` },
-      { id: 'golden_image', name: 'Golden Image Pipeline', short: 'Golden Image', cost: 6, benefit: 'Images are rebuilt automatically, so you only deploy them, and flaws come back 25% less often' }
+      { id: 'golden_image', name: 'Golden Image Pipeline', short: 'Golden Image', cost: 6, about: 'A golden image is the approved, hardened image your teams build from. The pipeline keeps it up to date, so fixes reach every image built on it', benefit: 'Images are rebuilt automatically, so you only deploy them, and flaws come back 25% less often' }
     ];
 
     const TRAINING_TREE = [
-      { id: 'owasp', name: 'OWASP Top 10', short: 'OWASP', cost: 6, benefit: `Developers avoid common mistakes: ${OWASP_PREVENTED_PER_SPRINT} fewer new flaw in your code every sprint` },
+      { id: 'owasp', name: 'OWASP Top 10', about: 'A well-known list of the most serious web application risks, from the Open Worldwide Application Security Project', short: 'OWASP', cost: 6, benefit: `Developers avoid common mistakes: ${OWASP_PREVENTED_PER_SPRINT} fewer new flaw in your code every sprint` },
       { id: 'threat_mod', name: 'Threat Modeling', short: 'Threat Modeling', cost: 3, benefit: 'Safer designs: new flaws in your code are half as likely to be internet-facing, and break-ins through your code cost half as much Trust' },
-      { id: 'code_rev', name: 'Secure Code Review', short: 'Code Review', cost: 6, benefit: 'Serious bugs are caught before release: no new Critical flaws in your code, and the rest are less severe' },
+      { id: 'code_rev', name: 'Secure Code Review', short: 'Code Review', cost: 6, benefit: 'Critical and minor flaws in your code are caught before release, and the rest are less severe' },
       { id: 'champions', name: 'Security Champions', short: 'Champions', cost: 6, benefit: `Developers fix ${CHAMPION_FIXES_PER_SPRINT} Low or Medium flaw in your code every sprint, using none of your time` }
     ];
 
     // Plain words used in the game, and what security teams call them
     const GLOSSARY = [
-      ['Flaw', 'Vulnerability, or CVE'],
-      ['Severity score', 'CVSS, from 0 to 10'],
+      ['Finding', 'A flaw found in one of your systems'],
+      ['Flaw', 'Vulnerability'],
+      ['Severity score', 'CVSS (Common Vulnerability Scoring System)'],
       ['Fix', 'Patch or remediate'],
       ['Deadline', 'SLA (service-level agreement)'],
       ['Accept risk', 'Risk exception or waiver'],
@@ -669,13 +1038,159 @@
       ['Your own code', 'First-party code'],
       ['Third-party software', 'Vendor or supplier software'],
       ['Internet-facing', 'Externally exposed'],
-      ['Corrected image', 'Golden image'],
+      ['Corrected image', 'Patched or rebuilt image'],
       ['Patching a container', 'Runtime or in-place patching'],
       ['Hidden flaw', 'Found on a shadow asset'],
       ['Monitoring alert', 'Reconnaissance detected'],
       ['Mitigation', 'Compensating control'],
-      ['Average time to fix', 'MTTR (mean time to remediate)']
+      ['Average days findings stayed open', 'Similar to MTTR (mean time to remediate), but counts open ones too']
     ];
+
+    // =========================================================================
+    // 2b. SCENARIOS
+    // A year like Standard, from a different start. Anything a scenario leaves out uses the normal rules.
+    // capacity / workRatio: by sprint. vendorDelay: chances and length for flaws with no fix yet.
+    // setup: runs once at the start. events: run at the start of that sprint.
+    // =========================================================================
+    const SCENARIOS = [
+      {
+        id: 'inheritance', name: 'The Inheritance', color: '#fbbf24',
+        blurb: 'Take over security at an established company. The last person left in a hurry.',
+        facts: ['60% Trust to begin with', '15 old findings, two of them risks someone else accepted', 'Two training courses already done', 'A contractor for four sprints: 14 team time instead of 12'],
+        note: { from: 'Your predecessor', text: 'Everything is under control. Please don\'t open the spreadsheet.' },
+        brief: 'You agreed to a catch-up plan, so the old deadlines are spread over your first sprints. The flaws themselves are as old as they look, and the business is not pausing its projects while you dig out.',
+        trust: 60,
+        capacity: s => (s <= 4 ? 14 : 12),
+        workRatio: s => (s <= 4 ? 0.51 : 0.60), // The same amount of work as usual, out of more time
+        setup() {
+          state.trainUnlocked = 2;
+          state.aiEventCooldown = 3;
+          addOldFlaws({ dues: [0, 1, 1, 2, 3, 3, 4, 5, 5, 6, 7, 8, 9], minAge: 2, maxAge: 7, label: 'Inherited' });
+          addOldFlaws({ dues: [0, 0], minAge: 5, maxAge: 7, label: 'Inherited', accepted: 2 });
+          hideOldFlaws(2, 6);
+          publishImageUpdates();
+        },
+        events: {
+          5: () => pushBanner('The contractor\'s last day was Friday', 'You have 12 team time from now on. They left a nice note.', 'amber')
+        }
+      },
+      {
+        id: 'merger', name: 'The Merger', color: '#c4b5fd',
+        blurb: 'A normal year, until the company buys another one. Its systems are now your systems.',
+        facts: ['Starts like Standard', 'Another company\'s old findings arrive partway through', 'So do its people: 18 team time instead of 12', 'Their people drift away, but their software and its flaws stay'],
+        note: { from: 'Internal Communications', text: 'Nothing is going on. Please stop asking why there is paper over the meeting room windows.' },
+        brief: 'Rumor has it the company is about to buy a competitor. Whatever state its systems are in, you will be responsible for them, so use the quiet months well. Its security team would come with them, for as long as they choose to stay.',
+        // Their staff arrive with the systems, then leave: 1 less every two sprints until only your own team is left
+        capacity: s => (s < 10 ? 12 : Math.max(12, 18 - Math.floor((s - 10) / 2))),
+        workRatio: s => (s >= 10 && s <= 17 ? 0.67 : 0.60), // Integration work on top of two companies' requests
+        extraFlaws: s => (s > 10 ? 2 : 0), // Their software keeps producing flaws too
+        events: {
+          8: () => pushBanner('It\'s official', 'The company is buying a competitor. You take over its systems in two sprints. Its security team describes them as "mostly fine".', 'amber'),
+          10: recap => {
+            addOldFlaws({ dues: [1, 1, 2, 2, 3, 3, 4, 5, 6], minAge: 2, maxAge: 6, label: 'From the acquisition' });
+            hideOldFlaws(2, 4);
+            recap.news.push('9 findings arrived with the acquisition');
+            pushBanner('The acquisition has closed', 'You now own 9 more open findings, with agreed deadlines, and possibly systems nobody has listed. Their team has joined you, so you have 18 team time. Expect more required work and more new findings, too.', 'amber');
+          },
+          12: () => pushBanner('A farewell card is going around', 'The first of the other company\'s people is moving on, and others are updating their resumes. You have 17 team time, and it will keep shrinking.', 'amber'),
+          14: recap => recap.news.push('someone from the other company left, so you have 16 team time'),
+          16: () => pushBanner('Another farewell lunch', 'It was the one who knew where everything was. You have 15 team time.', 'amber'),
+          18: recap => recap.news.push('someone from the other company left, so you have 14 team time'),
+          20: recap => recap.news.push('someone from the other company left, so you have 13 team time'),
+          22: () => pushBanner('The integration is "complete"', 'That is what the slide says. The last of their team has left, so you are back to 12 team time.', 'amber')
+        }
+      },
+      {
+        id: 'audit', name: 'The Audit', color: '#7dd3fc',
+        blurb: 'Run security at a heavily regulated company, where the vendors are slow and the auditors are regulars.',
+        facts: ['An audit every sixth sprint, with extra required work', 'More flaws in software you bought', 'Vendors are slower to release fixes', 'Fewer flaws in your own code, so training helps less'],
+        note: { from: 'The Compliance Officer', text: 'Welcome! The auditors arrive on Monday. Not this Monday. Every Monday.' },
+        brief: 'You can\'t patch what the vendor hasn\'t fixed. Mitigation plans will matter more here than anywhere else.',
+        workRatio: s => (s % 6 === 0 ? 0.75 : 0.60),
+        originShare: { image: 0.40, code: 0.35, third_party: 0.25 },
+        vendorDelay: { high: 0.60, medium: 0.40, long: 0.50 },
+        events: Object.fromEntries([6, 12, 18, 24].map(s => [s, () => pushBanner('The auditors are here', 'Expect more required work this sprint. They have brought their own snacks.', 'amber')]))
+      },
+      {
+        id: 'morning-after', name: 'The Morning After', color: '#fca5a5',
+        blurb: 'Start the day after a breach. Trust is low, but for once everyone wants to help.',
+        facts: ['40% Trust to begin with', 'Extra team time for four sprints', 'Almost no required work at first', 'Then the requests come back, and keep growing'],
+        note: { from: 'Finance', text: 'Take all the help you need. Offer ends shortly.' },
+        brief: 'Close the flaw the attackers used, then decide what to do with the goodwill. It fades faster than you would think.',
+        trust: 40,
+        capacity: s => (s <= 2 ? 16 : s <= 4 ? 14 : 12),
+        workRatio: s => (s <= 2 ? 0.15 : s <= 4 ? 0.45 : s <= 7 ? 0.60 : 0.75),
+        setup() {
+          state.aiEventCooldown = AI_EVENT_COOLDOWN_SPRINTS;
+          addOldFlaws({ dues: [0, 1, 1, 2, 3, 3, 4, 5], minAge: 1, maxAge: 6, label: 'Found after the breach' });
+          const [entry] = addOldFlaws({ dues: [0], minAge: 5, maxAge: 5, label: 'Found after the breach', cvss: 8.4 });
+          Object.assign(entry, { aiSpiked: true, escalatedAtSprint: 0 });
+          publishImageUpdates();
+        },
+        events: {
+          3: () => pushBanner('Some of your helpers have been reassigned', 'You have 14 team time this sprint. Other teams have started asking for things again.', 'amber'),
+          5: () => pushBanner('Back to normal', 'The breach is old news. You have 12 team time from now on, and the business would like its projects back.', 'amber'),
+          8: () => pushBanner('Making up for lost time', 'Every project that paused after the breach has restarted at once. Expect more required work from here on.', 'amber')
+        }
+      }
+    ];
+
+    function getScenario() {
+      return state.gameMode === 'scenario' ? SCENARIOS.find(s => s.id === state.scenarioId) : null;
+    }
+
+    // Standard and every scenario last a year
+    function isYearLong() {
+      return state.gameMode === 'standard' || state.gameMode === 'scenario';
+    }
+
+    function getSprintCapacity(sprint = state.sprint) {
+      const scenario = getScenario();
+      return scenario && scenario.capacity ? scenario.capacity(sprint) : INITIAL_CAPACITY;
+    }
+
+    function getWorkRatio(sprint = state.sprint) {
+      const scenario = getScenario();
+      return scenario && scenario.workRatio ? scenario.workRatio(sprint) : WORK_CAPACITY_RATIO;
+    }
+
+    // The most required work a sprint can bring
+    function getWorkBudget(sprint = state.sprint) {
+      return Math.floor(getSprintCapacity(sprint) * getWorkRatio(sprint));
+    }
+
+    // Flaws that were open before they became yours. dues: sprints until each is due, worst flaws first.
+    // Their age still counts towards attacks, but not towards how fast you fix things.
+    function addOldFlaws({ dues, minAge, maxAge, label, accepted = 0, cvss = null }) {
+      const flaws = dues.map(() => generateCve(false)).sort((a, b) => b.cvss - a.cvss);
+      flaws.forEach((cve, i) => {
+        const age = minAge + Math.floor(Math.random() * (maxAge - minAge + 1));
+        Object.assign(cve, { age, ageAtStart: age, agreedSla: dues[i] * DAYS_PER_SPRINT + 7, arrival: label });
+        if (cvss) cve.cvss = cvss;
+        if (accepted) Object.assign(cve, { isExcepted: true, acceptanceApproved: true, sprintsExcepted: accepted, fixSprint: state.sprint });
+      });
+      state.cves.push(...flaws);
+      return flaws;
+    }
+
+    // Flaws on systems nobody has listed. They surface by themselves, or at once with Asset Management.
+    function hideOldFlaws(count, latest) {
+      for (let i = 0; i < count; i++) {
+        const cve = generateCve(false);
+        if (state.autoUnlocked >= 1) {
+          cve.shadowAsset = true;
+          state.cves.push(cve);
+          state.stats.shadowDiscovered += 1;
+        } else {
+          state.shadowPool.push({ cve, turnsLeft: 2 + Math.floor(Math.random() * (latest - 1)) });
+        }
+      }
+    }
+
+    // Days a flaw has been open on your watch
+    function getDaysOnWatch(cve, partial = 0) {
+      return Math.max(1, (cve.age - (cve.ageAtStart || 0) + partial) * DAYS_PER_SPRINT);
+    }
 
     // =========================================================================
     // 3. INLINE SVG ICONS DICTIONARY (ZERO EXTERNAL ICON DEPS)
@@ -713,11 +1228,11 @@
     const CVE_TEMPLATES = [
       { type: 'RCE', origins: ['image', 'third_party'], context: 'External', desc: 'Unauthenticated remote code execution via crafted HTTP headers in edge gateway.', plain: 'Attackers could run their own code on our servers' },
       { type: 'SQLi', origins: ['code'], context: 'External', desc: 'Parameterized query bypass in customer billing search endpoint.', plain: 'Attackers could read customer billing data' },
-      { type: 'Auth Bypass', origins: ['code', 'third_party'], context: 'External', desc: 'JWT signature confusion allows privilege escalation to tenant admin.', plain: 'Attackers could log in as an administrator' },
+      { type: 'Auth Bypass', origins: ['code', 'third_party'], context: 'External', desc: 'Login token (JWT) signature confusion allows privilege escalation to tenant admin.', plain: 'Attackers could log in as an administrator' },
       { type: 'SSRF', origins: ['code'], context: 'External', desc: 'Image proxy fails to block cloud metadata IP ranges (169.254.169.254).', plain: 'Attackers could steal our cloud access keys' },
       { type: 'Deserialization', origins: ['code', 'image', 'third_party'], context: 'Internal', desc: 'Unsafe binary deserialization in background job queue worker.', plain: 'A tampered background job could take over a server' },
       { type: 'Path Traversal', origins: ['code', 'image'], context: 'External', desc: 'Unvalidated filename parameter exposes application secrets from disk.', plain: 'Attackers could read our secret files' },
-      { type: 'XSS (Stored)', origins: ['code'], context: 'External', desc: 'Unsanitized markdown rendering executes arbitrary JS in support portal.', plain: 'A booby-trapped message could hijack a support login' },
+      { type: 'XSS (Stored)', origins: ['code'], context: 'External', desc: 'Unsanitized markdown rendering executes arbitrary JavaScript in support portal.', plain: 'A booby-trapped message could hijack a support login' },
       { type: 'PrivEsc', origins: ['image', 'third_party'], context: 'Internal', desc: 'Container runtime escape via overly permissive Linux capabilities.', plain: 'One hacked app could take over the whole server' },
       { type: 'CSRF', origins: ['code'], context: 'External', desc: 'Missing anti-CSRF token on account API key rotation endpoint.', plain: 'A malicious link could reset a customer\'s access key' },
       { type: 'Info Leak', origins: ['code', 'image', 'third_party'], context: 'Internal', desc: 'Verbose stack traces and env vars leaked in internal metrics scrape.', plain: 'Error messages are revealing sensitive settings' },
@@ -725,11 +1240,33 @@
       { type: 'XXE', origins: ['code', 'third_party'], context: 'Internal', desc: 'XML external entity resolution enabled in legacy partner feed parser.', plain: 'A partner\'s file could expose our internal files' },
       { type: 'IDOR', origins: ['code'], context: 'External', desc: 'Missing object-level authorization allows reading adjacent org invoices.', plain: 'Customers could see other companies\' invoices' },
       { type: 'TLS Downgrade', origins: ['image', 'third_party'], context: 'External', desc: 'Legacy cipher suites accepted on deprecated mobile API listener.', plain: 'Attackers could read private app traffic' },
-      { type: 'Secrets Leak', origins: ['code'], context: 'Internal', desc: 'Hardcoded staging database credential committed to shared CI library.', plain: 'A database password is sitting in shared code' },
+      { type: 'Secrets Leak', origins: ['code'], context: 'Internal', desc: 'Hardcoded staging database credential committed to shared build library.', plain: 'A database password is sitting in shared code' },
       { type: 'DoS', origins: ['code', 'image', 'third_party'], context: 'External', desc: 'Regex catastrophic backtracking locks worker threads on malformed email input.', plain: 'One bad email address could freeze the service' },
       { type: 'Supply Chain', origins: ['image', 'third_party'], context: 'Internal', desc: 'Compromised transitive dependency executes post-install script during build.', plain: 'A tampered software library runs when we build' },
       { type: 'Memory Corrupt', origins: ['image', 'third_party'], context: 'Internal', desc: 'Heap buffer overflow in native image thumbnailing binding.', plain: 'A malicious picture could hijack a server' }
     ];
+
+    // The weakness behind each type. These are real CWE entries: they name a kind of weakness, never one flaw.
+    const CWE = {
+      'RCE': 'CWE-94: Code injection',
+      'SQLi': 'CWE-89: SQL injection',
+      'Auth Bypass': 'CWE-347: Signature not verified properly',
+      'SSRF': 'CWE-918: Server-side request forgery',
+      'Deserialization': 'CWE-502: Deserialization of untrusted data',
+      'Path Traversal': 'CWE-22: Path traversal',
+      'XSS (Stored)': 'CWE-79: Cross-site scripting',
+      'PrivEsc': 'CWE-250: Running with unnecessary privileges',
+      'CSRF': 'CWE-352: Cross-site request forgery',
+      'Info Leak': 'CWE-209: Sensitive information in error messages',
+      'Command Inj': 'CWE-78: OS command injection',
+      'XXE': 'CWE-611: XML external entity reference',
+      'IDOR': 'CWE-639: Access to other users\' records by changing an ID',
+      'TLS Downgrade': 'CWE-757: Accepts a weaker algorithm',
+      'Secrets Leak': 'CWE-798: Hard-coded credentials',
+      'DoS': 'CWE-1333: Inefficient regular expression',
+      'Supply Chain': 'CWE-506: Embedded malicious code',
+      'Memory Corrupt': 'CWE-122: Heap buffer overflow'
+    };
 
     // Containers built from a base image can run either kind
     const COMPONENTS = {
@@ -737,13 +1274,39 @@
       third_party: ['Edge-NGINX', 'OpenSSL-Lib', 'K8s-Ingress', 'Redis-Worker', 'SAML-Bridge', 'Log-Shipper', 'OAuth-Server', 'CI-Runner', 'Storage-SDK', 'Crypto-Mod']
     };
 
+    // Third-party components that are open-source packages, so they get a GitHub advisory
+    const OPEN_SOURCE = ['Storage-SDK', 'Crypto-Mod', 'K8s-Ingress', 'SAML-Bridge', 'Log-Shipper'];
+
+    // The kind of ID depends on where a flaw comes from. Nobody issues a CVE for your own code.
+    // Every ID is made up and must not be able to match a real one: real CVE numbers have no letters,
+    // and real GHSA IDs never use "a" or "e".
+    function makeFindingId(origin, component) {
+      const digits = n => String(Math.floor(Math.random() * 10 ** n)).padStart(n, '0');
+      const letters = () => Array.from({ length: 4 }, () => pick([...'23456789cfghjmpqrvwx'])).join('');
+      if (origin === 'code') return `APP-${1000 + Math.floor(Math.random() * 9000)}`;
+      if (origin === 'third_party' && OPEN_SOURCE.includes(component)) return `GHSA-game-${letters()}-${letters()}`;
+      return `CVE-${pick([2025, 2026])}-XX${digits(3)}`;
+    }
+
+    // The image scanner's own number for a CVE. Worked out from the CVE, so a flaw that comes back keeps it.
+    function getScannerId(cve) {
+      const m = /^CVE-(\d+)-XX(\d+)/.exec(cve.name);
+      return m && cve.sourceImage ? `Scanner ID SC-${10000 + (Number(m[1]) * 991 + Number(m[2]) * 7919) % 90000}` : '';
+    }
+
+    function getIdMeaning(cve) {
+      if (cve.name.startsWith('APP-')) return 'Your own tracking number. Flaws in your own code don\'t get a CVE.';
+      if (cve.name.startsWith('GHSA-')) return 'An advisory from the GitHub Advisory Database, which covers open-source packages';
+      return 'The public ID for one known vulnerability';
+    }
+
     // =========================================================================
     // 4b. TUTORIAL SCRIPT ("Your First 90 Days")
     // Content is fixed so every lesson lands; costs, deadlines and damage use the normal rules.
     // =========================================================================
     // First tutorial sprint in which each feature appears
     const TUTORIAL_MIN_TRUST = 80; // Every tutorial sprint starts with at least this much
-    const TUTORIAL_UNLOCKS = { defer: 2, exception: 3, invest: 4, source: 5, attacks: 5, requests: Infinity };
+    const TUTORIAL_UNLOCKS = { defer: 2, exception: 3, invest: 4, source: 5, attacks: 5, timeSummary: 2, earlyMitigation: Infinity };
 
     const hasFlaw = key => state.cves.some(c => c.key === key);
     const workHandled = () => state.workItems.every(w => w.completed || w.deferredThisSprint);
@@ -760,14 +1323,14 @@
         ],
         steps: [
           { text: 'Start with the required work. Other teams are counting on it. Press "Do it".', target: '[data-action="work"]', done: workHandled },
-          { text: 'Now fix a flaw. Each card says how severe it is, what could go wrong, and where. Press "Patch" on either one.', target: '[data-action="fix"]', done: () => state.cves.length <= 1 },
+          { text: 'Now the findings: flaws that someone has found in your systems. Each card says how severe it is, what could go wrong, and where. Press "Patch" on either one.', target: '[data-action="fix"]', done: () => state.cves.length <= 1 },
           { text: 'You still have time left, so fix the other one too.', target: '[data-action="fix"]', done: () => state.cves.length === 0 }
         ],
         finish: 'Everything is done. Unused time does not carry over, so press Next Sprint.'
       },
       {
         title: 'Deadlines matter',
-        intro: 'This sprint needs 14 time and you have 12, so something has to wait. The bar at the bottom shows what it costs to stop here.',
+        intro: 'This sprint needs 14 time and you have 12, so something has to wait. The bar at the bottom shows what it costs to stop here. Undo takes back your last action, as many times as you like, until you press Next Sprint.',
         work: [{ name: 'PCI-DSS Firewall Rule Audit', cost: 4 }, { name: 'Checkout Latency Optimization', cost: 3 }],
         flaws: [
           { key: 'takeover', type: 'RCE', component: 'Edge-NGINX', cvss: 9.4, origin: 'third_party' },
@@ -778,30 +1341,38 @@
           { text: 'This one is critical, internet-facing and due this sprint, so patch it first.', target: '[data-flaw-key="takeover"] [data-action="fix"]', done: () => !hasFlaw('takeover') },
           { text: 'Next, the required work. Skipping a task costs 20 Trust. Deferring costs less, but the task comes back next sprint.', target: '[data-action="work"], [data-action="defer"]', done: workHandled }
         ],
-        finish: 'The other flaws are not due yet, but they are still open to attack. Patch one if you have time left, then press Next Sprint.'
+        finish: 'The figures above the list of findings compare the time you have left with the time your findings need. When there isn\'t enough for every finding, decide which to patch now and which to leave for later. Anything you leave open can still be attacked. Then press Next Sprint.'
       },
       {
         title: 'Accepting a risk',
-        intro: 'A critical flaw has turned up in software you bought, and its vendor has not made a fix yet. The deadline will not wait for them.',
+        intro: 'A critical finding has come in for software you bought, and its vendor has not made a fix yet. The deadline will not wait for them.',
+        choices: [
+          ['Accept with mitigation', 'Takes 1 time to put a temporary control in place, such as a firewall rule. An attack becomes 75% less likely, and it costs 1 Trust a sprint while you wait for the fix. Choose this when you have the time.'],
+          ['Accept risk', 'Takes no time, but does nothing to stop an attack. It costs 4 Trust, and more every sprint. Choose this only when you have no time left.']
+        ],
         work: [{ name: 'Cloud IAM Least-Privilege Cleanup', cost: 3 }],
         keepsDeferredWork: true,
         flaws: [{ key: 'login', type: 'Auth Bypass', component: 'OAuth-Server', cvss: 9.6, vendorDelay: 1, origin: 'third_party' }],
         steps: [
-          { text: 'You can\'t fix it, but you can accept the risk to pause the deadline. With a mitigation plan that takes 1 time and 1 Trust. Without one, it costs 4 Trust and rises every sprint.', target: '[data-flaw-key="login"] [data-action="risk"], [data-flaw-key="login"] [data-action="mitigate"]', done: () => state.cves.some(c => c.key === 'login' && c.isExcepted), required: true },
+          { text: 'You can\'t fix it yet, so accept the risk to pause its deadline. If you have 1 time to spare, "Accept with mitigation" is the better deal. Plain "Accept risk" is for when you have no time left.', target: '[data-flaw-key="login"] [data-action="risk"], [data-flaw-key="login"] [data-action="mitigate"]', done: () => state.cves.some(c => c.key === 'login' && c.isExcepted), required: true },
           { text: 'Accepting a risk only buys time, and the flaw can still be attacked. Now handle the required work.', target: '[data-action="work"], [data-action="defer"]', done: workHandled },
-          { text: 'Use your spare time on the flaws that could wait. It won\'t carry over.', target: '[data-flaw-key="invoices"] [data-action="fix"], [data-flaw-key="freeze"] [data-action="fix"]', done: () => state.capacity < 2 || !(hasFlaw('invoices') || hasFlaw('freeze')) }
+          { text: 'Use your spare time on the findings you left open. It won\'t carry over.', target: '[data-flaw-key="invoices"] [data-action="fix"], [data-flaw-key="freeze"] [data-action="fix"]', done: () => state.capacity < 2 || !(hasFlaw('invoices') || hasFlaw('freeze')) }
         ],
         finish: 'You have done what you can. Press Next Sprint.'
       },
       {
         title: 'Investing in your team',
         intro: 'A quiet sprint with no required work. Later sprints get much busier, so this is the time to prepare.',
+        choices: [
+          ['Train', 'Fewer findings to deal with. Almost half of all new flaws are in your own code, and the first course stops 1 of them every sprint. It takes two sessions, with half the team in each, so it only helps once both are done. If you stop after one, your progress is kept. A good first choice.'],
+          ['Automate', 'Less work for each finding. The first step finds systems nobody has on record and makes fixed flaws half as likely to return. The next one makes every fix quicker. Each step is ready the sprint after you buy it.']
+        ],
         work: [],
         flaws: [{ key: 'files', type: 'Path Traversal', component: 'Storage-SDK', cvss: 4.8, sourceImage: 'Node-Worker-Image' }],
         steps: [
-          { text: 'The vendor\'s fix has arrived. Fix the flaw whose risk you accepted.', target: '[data-flaw-key="login"] [data-action="fix"]', done: () => !hasFlaw('login') },
-          { text: 'Fix this new flaw as well. It is a quick one.', target: '[data-flaw-key="files"] [data-action="fix"]', done: () => !hasFlaw('files'), required: true },
-          { text: 'Now invest. Training means fewer new flaws in your own code. Automation makes your team more effective. Press Train twice, or Automate once.', target: '[data-action="train"], [data-action="automate"]', done: () => state.trainUnlocked + state.autoUnlocked + state.autoQueued > 0 }
+          { text: 'The vendor\'s fix has arrived. Fix the finding whose risk you accepted.', target: '[data-flaw-key="login"] [data-action="fix"]', done: () => !hasFlaw('login') },
+          { text: 'Fix this new finding as well. It is a quick one.', target: '[data-flaw-key="files"] [data-action="fix"]', done: () => !hasFlaw('files'), required: true },
+          { text: 'Now invest. Train twice, once for each half of the team, for fewer new findings, or Automate once to handle them with less work. Not sure? Training usually pays off sooner.', target: '[data-action="train"], [data-action="automate"]', done: () => state.trainUnlocked + state.autoUnlocked + state.autoQueued > 0 }
         ],
         finish: 'That will pay off every sprint from now on. Press Next Sprint.'
       },
@@ -820,7 +1391,7 @@
           { text: 'The containers are still vulnerable. Press "Deploy" to start new ones from the corrected image and destroy the old ones.', target: '[data-action="deploy"]', done: () => state.stats.fixedAtSource > 0 },
           { text: 'Now handle the required work.', target: '[data-action="work"], [data-action="defer"]', done: workHandled }
         ],
-        finish: 'The last flaw has no fix yet and isn\'t due. You will have to leave it open. Press Next Sprint.'
+        finish: 'The last finding has no fix yet and isn\'t due. You will have to leave it open. Press Next Sprint.'
       },
       {
         title: 'On your own',
@@ -855,9 +1426,10 @@
         .map(spec => {
           const tpl = CVE_TEMPLATES.find(t => t.type === spec.type);
           const flaw = generateCve(false);
+          const origin = spec.sourceImage ? 'image' : spec.origin || 'code';
           return Object.assign(flaw, {
             key: spec.key,
-            name: flaw.name.replace(/\(.+\)$/, `(${spec.component})`),
+            name: `${makeFindingId(origin, spec.component)} (${spec.component})`,
             type: tpl.type,
             context: tpl.context,
             description: tpl.desc,
@@ -865,7 +1437,7 @@
             cvss: spec.cvss,
             vendorDelay: spec.vendorDelay || 0,
             sourceImage: spec.sourceImage || null,
-            origin: spec.sourceImage ? 'image' : spec.origin || 'code'
+            origin
           });
         });
     }
@@ -882,7 +1454,7 @@
       if (leftBehind.length > 0) {
         state.cves = state.cves.filter(c => !leftBehind.includes(c));
         leftBehind.forEach(dropCveFromRelease);
-        recap.news.push(`A colleague fixed ${leftBehind.length === 1 ? 'the flaw' : `the ${leftBehind.length} flaws`} you left behind`);
+        recap.news.push(`A colleague fixed ${leftBehind.length === 1 ? 'the finding' : `the ${leftBehind.length} findings`} you left behind`);
       }
       if (deferredWork.length > 0 && !getTutorialSprint().keepsDeferredWork) {
         recap.news.push('Another team picked up the work you deferred');
@@ -899,6 +1471,7 @@
 
     function retryTutorialSprint() {
       playSound('click');
+      undoStack = [];
       state = structuredClone(tutorialCheckpoint);
       render();
       window.scrollTo(0, 0);
@@ -1049,6 +1622,7 @@
       return {
         gameState: 'start',
         gameMode: mode,
+        scenarioId: null,
 
         sprint: 1,
         trust: INITIAL_HEALTH,
@@ -1059,10 +1633,11 @@
         trainUnlocked: 0,
         trainProgress: 0,
         patchTimeSavedThisSprint: 0,
-        reviewsLeft: ACCEPTANCE_REVIEWS_PER_SPRINT,
         aiEventCooldown: 0, // Strictly hidden internal timer
         cves: [],
         workItems: [],
+        nextWork: null,    // One task already confirmed for next sprint. The rest arrives as a surprise.
+        workHistory: [],   // Names of tasks given out so far, so the same one doesn't come back too soon
         taintedImages: {}, // { [imageName]: { containers: [template of each flaw patched in place] } }
         imageRegistry: createInitialImageRegistry(), // { [imageName]: { currentVersion, latestVersion, pendingRelease } }
         shadowPool: [],    // Latent uninventoried CVEs: [{ cve, turnsLeft }]
@@ -1084,12 +1659,12 @@
           shadowDiscovered: 0,
           patchTimeSaved: 0,   // Time saved by Automated Patching
           exposedLeftOpen: 0,  // Internet-facing flaws left open without mitigation, summed over sprint ends
-          decidedEarly: 0,     // Flaws fixed, or approved for acceptance, before their due sprint
-          decidedLate: 0,      // Flaws that reached their due sprint undecided, with time to plan
+          avoidableSprints: 0, // Sprints spent accepting a risk that already had a fix
           incidentsClosed: 0,  // Incidents whose flaw was closed by the end of the next sprint
           sprintsCompleted: 0,
           risksAccepted: 0,    // Flaws whose risk was accepted for at least one sprint
-          acceptedSprints: 0   // Total sprints spent accepting risks
+          acceptedSprints: 0,  // Total sprints spent accepting risks
+          timeSpent: { business: 0, flaws: 0, investing: 0, unused: 0 } // Where the team's time went
         },
         resigned: false
       };
@@ -1109,7 +1684,7 @@
 
     function getEffectiveSLA(cve) {
       if (cve.aiSpiked || cve.businessCritical) return 7;
-      return getBaseSLA(cve.cvss);
+      return cve.agreedSla || getBaseSLA(cve.cvss);
     }
 
     function getSeverity(cvss) {
@@ -1119,7 +1694,7 @@
       return 'Low';
     }
 
-    // Names look like "CVE-2026-1234 (Auth-Core)"; players see the part in brackets
+    // Names look like "APP-1042 (Auth-Core)"; players see the part in brackets
     function getComponent(cve) {
       const m = /\((.+)\)$/.exec(cve.name);
       return m ? m[1] : cve.name;
@@ -1132,7 +1707,7 @@
 
     function getMaxSprints() {
       if (isTutorial()) return TUTORIAL_SPRINTS.length;
-      return state.gameMode === 'standard' ? STANDARD_MAX_SPRINTS : Infinity;
+      return isYearLong() ? STANDARD_MAX_SPRINTS : Infinity;
     }
 
     // Cards whose technical details are open, so they stay open when the page re-renders
@@ -1142,14 +1717,59 @@
     // count, so revoking and re-granting does not reset the price.
     function getExceptionTrustCost(cve) {
       const rush = isRushed(cve) ? RUSH_TRUST_COST : 0;
-      if (cve.mitigated) return EXCEPTION_TRUST_COST + rush;
-      return EXCEPTION_TRUST_COST + rush + cve.sprintsExcepted * EXCEPTION_TRUST_STEP + (cve.vendorDelay > 0 ? NO_PLAN_TRUST_COST : 0);
+      // Mitigation holds the price until a fix arrives. Then the reason for the exception has expired.
+      if (cve.mitigated) return EXCEPTION_TRUST_COST + rush + Math.max(0, state.sprint - getExceptionExpiry(cve)) * (EXCEPTION_TRUST_STEP + AVOIDABLE_TRUST_STEP);
+      return EXCEPTION_TRUST_COST + rush + cve.sprintsExcepted * EXCEPTION_TRUST_STEP + (cve.sprintsAvoidable || 0) * AVOIDABLE_TRUST_STEP + (cve.vendorDelay > 0 ? NO_PLAN_TRUST_COST : 0);
     }
 
-    // Accepting a due flaw that was already open last sprint, without asking in advance.
+    // Accepting this risk is no longer justified by waiting for a vendor
+    function isAvoidable(cve) {
+      return cve.vendorDelay <= 0 && state.sprint > (cve.fixSprint ? getExceptionExpiry(cve) : 0);
+    }
+
+    // How much more it will cost next sprint
+    function getExceptionRise(cve) {
+      return EXCEPTION_TRUST_STEP + (isAvoidable(cve) ? AVOIDABLE_TRUST_STEP : 0);
+    }
+
+    // Last sprint an exception is still justified: the one after its fix arrived
+    function getExceptionExpiry(cve) {
+      return cve.fixSprint ? cve.fixSprint + 1 : Infinity;
+    }
+
+    // Accepting a due flaw that was already open last sprint, instead of planning for it.
     // New and newly escalated flaws are emergencies, so they are not rushed.
     function isRushed(cve) {
-      return isShown('requests') && Boolean(cve.hadNotice) && !cve.acceptanceApproved;
+      return !isTutorial() && Boolean(cve.hadNotice) && !cve.acceptanceApproved;
+    }
+
+    // Time to fix these flaws, taking the cheaper of patching or deploying for each image
+    function getFixTime(cves) {
+      const byImage = {};
+      let time = 0;
+      for (const c of cves) {
+        if (c.sourceImage) (byImage[c.sourceImage] = byImage[c.sourceImage] || []).push(c);
+        else time += getPatchCost(c.cvss);
+      }
+      for (const [img, list] of Object.entries(byImage)) {
+        const built = state.imageRegistry[img].builtRelease;
+        const ready = state.autoUnlocked >= 3 || (built && list.every(c => built.cveIds.includes(c.id)));
+        const deploy = (ready ? 0 : IMAGE_REBUILD_COST) + new Set(list.map(getComponent)).size * DEPLOY_COST_PER_CONTAINER;
+        time += Math.min(deploy, list.reduce((sum, c) => sum + getPatchCost(c.cvss), 0));
+      }
+      return time;
+    }
+
+    // The task confirmed for next sprint, unless deferred work leaves no room for it
+    function getConfirmedWork() {
+      const deferred = state.workItems.filter(w => w.deferredThisSprint).reduce((sum, w) => sum + w.cost, 0);
+      return state.nextWork && deferred + state.nextWork.cost <= getWorkBudget(state.sprint + 1) ? state.nextWork : null;
+    }
+
+
+    // What is left this sprint once the open required work is done. Below 0 if it doesn't all fit.
+    function getTimeAfterWork() {
+      return state.capacity - state.workItems.filter(w => !w.completed && !w.deferredThisSprint).reduce((sum, w) => sum + w.cost, 0);
     }
 
     // Days counted against the SLA. slaAge freezes while excepted and restarts on first escalation;
@@ -1202,11 +1822,12 @@
       { id: 'location', label: 'Location' }
     ];
     const VIEW_BAR_MIN_FLAWS = 4;
-    let backlogView = 'due'; // The player's choice, kept from sprint to sprint and run to run
+    const DEFAULT_VIEW = 'due';
+    let backlogView = DEFAULT_VIEW; // The player's choice, kept from sprint to sprint and run to run
 
-    // The tutorial's lessons rely on the due date order
+    // The tutorial has no view buttons
     function getBacklogView() {
-      return isTutorial() ? 'due' : backlogView;
+      return isTutorial() ? DEFAULT_VIEW : backlogView;
     }
 
     function setBacklogView(view) {
@@ -1265,7 +1886,7 @@
     // Stays while another view is active, so the player can always switch back
     function renderViewBar() {
       const view = getBacklogView();
-      if (isTutorial() || (state.cves.length < VIEW_BAR_MIN_FLAWS && view === 'due')) return '';
+      if (isTutorial() || (state.cves.length < VIEW_BAR_MIN_FLAWS && view === DEFAULT_VIEW)) return '';
       const due = state.cves.filter(willBreach).length;
       return `
         <div id="view-bar" class="view-bar">
@@ -1277,7 +1898,35 @@
         </div>`;
     }
 
-    // The default view: split by what the player has to do about each flaw
+    function renderConfirmedWork() {
+      const task = getConfirmedWork();
+      if (!task) return '';
+      const team = WORK_REQUESTS[task.name];
+      return `<p id="confirmed-work" class="confirmed-work"><strong>Confirmed for sprint ${state.sprint + 1}:</strong> ${task.plain} (${task.cost} time${team ? `, for ${team[0]}` : ''}). More may arrive.</p>`;
+    }
+
+    // How much time there is and how much the flaws need. Facts only: it never says what to do first,
+    // because an order that says so plays the game for the player.
+    function renderTimeSummary() {
+      if (!isShown('timeSummary') || state.cves.length === 0) return '';
+      const left = getTimeAfterWork();
+      const work = state.workItems.some(w => !w.completed && !w.deferredThisSprint);
+      const fixable = test => state.cves.filter(c => c.vendorDelay <= 0 && test(c));
+      const dueNow = getFixTime(fixable(willBreach));
+      const stuck = state.cves.filter(c => willBreach(c) && c.vendorDelay > 0).length;
+      const item = (id, value, label, cls = '') => `<div id="${id}"><dt>${label}</dt><dd class="${cls}">${value}</dd></div>`;
+      return `
+        <dl id="time-summary" class="time-summary">
+          ${left < 0
+            ? item('time-left', `${-left} time short`, 'For required work', 'short')
+            : item('time-left', `${left} time`, work ? 'Left after required work' : 'Left this sprint')}
+          ${item('time-due', `${dueNow} time${stuck > 0 ? `, and ${stuck} with no fix` : ''}`, 'To fix what is due this sprint', dueNow > Math.max(0, left) ? 'short' : '')}
+          ${isFinalSprint() ? '' : item('time-next', `${getFixTime(fixable(c => !c.isExcepted && getSafeSprints(c) === 1))} time`, 'To fix what is due next sprint')}
+          ${item('time-all', `${getFixTime(fixable(() => true))} time`, 'To fix every finding that has a fix')}
+        </dl>`;
+    }
+
+    // Split by when each flaw is due
     function groupByDueDate() {
       const bySafe = (a, b) => getSafeSprints(a) - getSafeSprints(b) || b.cvss - a.cvss;
       const pick = (test, sort) => state.cves.filter(test).sort(sort);
@@ -1287,8 +1936,8 @@
       return [
         { id: 'due', title: 'Due this sprint', cls: 'text-red-400', cves: due, note: '' },
         { id: 'paused', title: 'Risk accepted', cls: 'text-purple-300', cves: paused, note: `Costs ${getReservedTrustCost()} Trust this sprint${paused.some(c => !c.mitigated) ? ', and more each sprint after' : ''}` },
-        { id: 'waiting', title: 'Not due yet, waiting for a fix', cls: 'text-cyan-300', cves: pick(c => safe(c) && c.vendorDelay > 0, bySafe), note: '' },
-        { id: 'later', title: 'Not due yet', cls: 'text-gray-200', cves: pick(c => safe(c) && c.vendorDelay <= 0, bySafe), note: isShown('attacks') ? 'Any open flaw can still be attacked' : '' }
+        { id: 'next', title: 'Due next sprint', cls: 'text-amber-300', cves: pick(c => safe(c) && getSafeSprints(c) === 1, bySafe), note: '' },
+        { id: 'later', title: 'Due later', cls: 'text-gray-200', cves: pick(c => safe(c) && getSafeSprints(c) > 1, bySafe), note: isShown('attacks') ? 'Any open flaw can still be attacked' : '' }
       ].filter(g => g.cves.length > 0);
     }
 
@@ -1298,7 +1947,6 @@
       cve.escalatedAtSprint = state.sprint;
       cve.slaAge = 0;
       cve.hadNotice = false; // The new deadline came without warning
-      cve.decided = false;
     }
 
     // Escalations happen at sprint end, so "within SLA" means fixed during the following sprint.
@@ -1368,6 +2016,16 @@
       return Math.min(ATTACK_RISK.max, risk);
     }
 
+    // How exposed the backlog is as a whole. Rates the flaws only: whether attackers are
+    // between attempts (aiEventCooldown) stays hidden, so this is a risk level, not a prediction.
+    function getBacklogRisk() {
+      const chance = 1 - state.cves.reduce((safe, c) => safe * (1 - getAttackRisk(c, c.age + 1)), 1);
+      if (chance >= 0.80) return { label: 'very high', cls: 'text-red-400' };
+      if (chance >= 0.55) return { label: 'high', cls: 'text-amber-400' };
+      if (chance >= 0.25) return { label: 'raised', cls: 'text-amber-300' };
+      return { label: 'low', cls: 'text-gray-200' };
+    }
+
     // Random, weighted by each flaw's own risk
     function pickAttackTarget() {
       const risks = state.cves.map(c => getAttackRisk(c));
@@ -1431,9 +2089,9 @@
         sprint,
         trust: state.trust,
         openCves: state.cves.length,
+        fixed: state.stats.cvesPatched, // Running total
         event
       });
-
     }
 
     function spawnDelta(targetEl, text, colorClass = 'text-emerald-300 bg-emerald-950/90 border border-emerald-700/60') {
@@ -1463,36 +2121,39 @@
 
     // Where the flaw came from decides who can fix it and which investment helps
     function rollOrigin() {
+      const scenario = getScenario();
+      const share = (scenario && scenario.originShare) || ORIGIN_SHARE;
       const roll = Math.random();
-      if (roll < ORIGIN_SHARE.image) return 'image';
-      return roll < ORIGIN_SHARE.image + ORIGIN_SHARE.code ? 'code' : 'third_party';
+      if (roll < share.image) return 'image';
+      return roll < share.image + share.code ? 'code' : 'third_party';
     }
 
     function generateCve(allowVendorDelay = true) {
       const origin = rollOrigin();
       const tpl = pick(CVE_TEMPLATES.filter(t => t.origins.includes(origin)));
       const comp = pick(origin === 'image' ? [...COMPONENTS.code, ...COMPONENTS.third_party] : COMPONENTS[origin]);
-      const year = 2025 + Math.floor(Math.random() * 2);
-      const num = 1000 + Math.floor(Math.random() * 8999);
       const cvss = Math.round((2.0 + Math.random() * 8.0) * 10) / 10;
 
       // Nobody waits on a vendor to fix their own code
+      const scenario = getScenario();
+      const slow = (scenario && scenario.vendorDelay) || {};
       let vendorDelay = 0;
       if (allowVendorDelay && origin !== 'code') {
         if (cvss >= 7.0) {
-          if (Math.random() < VENDOR_DELAY_HIGH_CRIT_CHANCE) {
-            vendorDelay = Math.random() < VENDOR_DELAY_HIGH_CRIT_2SPR_CHANCE ? 2 : 1;
+          if (Math.random() < (slow.high || VENDOR_DELAY_HIGH_CRIT_CHANCE)) {
+            vendorDelay = Math.random() < (slow.long || VENDOR_DELAY_HIGH_CRIT_2SPR_CHANCE) ? 2 : 1;
           }
         } else if (cvss >= 4.0) {
-          if (Math.random() < VENDOR_DELAY_MEDIUM_CHANCE) {
-            vendorDelay = Math.random() < 0.5 ? 2 : 1;
+          if (Math.random() < (slow.medium || VENDOR_DELAY_MEDIUM_CHANCE)) {
+            vendorDelay = Math.random() < (slow.long || 0.5) ? 2 : 1;
           }
         }
+
       }
 
       return {
         id: uid('cve'),
-        name: `CVE-${year}-${num} (${comp})`,
+        name: `${makeFindingId(origin, comp)} (${comp})`,
         origin,
         type: tpl.type,
         context: tpl.context,
@@ -1530,7 +2191,7 @@
         cve.trainingNotes.push('Threat modeling kept this part of the system off the internet.');
       }
       if (state.trainUnlocked >= 3) {
-        if (cve.cvss >= 9.0) {
+        if (cve.cvss >= 9.0 || cve.cvss < 4.0) {
           effects.caught += 1;
           return false;
         }
@@ -1550,14 +2211,19 @@
         state.cves = state.cves.filter(c => c.id !== cve.id);
         noteIncidentResponse(cve);
         state.stats.cvesPatched += 1;
-        state.stats.totalPatchAgeDays += Math.max(1, cve.age * DAYS_PER_SPRINT);
+        state.stats.totalPatchAgeDays += getDaysOnWatch(cve);
         recap.news.push(`security champions fixed 1 flaw in ${getComponent(cve)}`);
         addLog(`Security champions fixed ${cve.name} (0 time).`, 'success');
       }
     }
 
+    // Never a task that is still open, or one of the last WORK_REPEAT_GAP given out
+    const WORK_REPEAT_GAP = WORK_ITEM_POOL.length - 7; // Always leaves a few to choose from
     function generateWorkItem() {
-      const tpl = WORK_ITEM_POOL[Math.floor(Math.random() * WORK_ITEM_POOL.length)];
+      const open = [...state.workItems, state.nextWork].filter(Boolean).map(w => w.name);
+      const avoid = new Set([...state.workHistory.slice(-WORK_REPEAT_GAP), ...open]);
+      const fresh = WORK_ITEM_POOL.filter(t => !avoid.has(t.name));
+      const tpl = pick(fresh.length > 0 ? fresh : WORK_ITEM_POOL);
       const cost = 2 + Math.floor(Math.random() * 3); // 2..4
       return {
         id: uid('wrk'),
@@ -1573,13 +2239,19 @@
 
     // Spawns a variable number of Mandatory Engineering Work items whose combined cost
     // (including any deferred carry-overs) does not exceed Math.floor(availableCap * WORK_CAPACITY_RATIO).
-    function generateWorkItemsForBudget(availableCap, existingItems = []) {
-      const maxBudget = Math.floor(availableCap * WORK_CAPACITY_RATIO);
+    // confirmed: the task announced last sprint, which comes first if it fits.
+    function generateWorkItemsForBudget(availableCap, existingItems = [], confirmed = null) {
+      const maxBudget = Math.floor(availableCap * getWorkRatio());
       const items = [...existingItems];
       let usedCost = items.reduce((sum, w) => sum + w.cost, 0);
 
       // Always try to add items until we hit budget or a random stopping point after at least 1 new item
       let added = 0;
+      if (confirmed && usedCost + confirmed.cost <= maxBudget) {
+        items.push(confirmed);
+        usedCost += confirmed.cost;
+        added = 1;
+      }
       const maxAttempts = 12;
       for (let i = 0; i < maxAttempts; i++) {
         const remaining = maxBudget - usedCost;
@@ -1589,11 +2261,28 @@
         const candidate = generateWorkItem();
         if (candidate.cost <= remaining) {
           items.push(candidate);
+          state.workHistory.push(candidate.name);
           usedCost += candidate.cost;
           added += 1;
         }
       }
       return items;
+    }
+
+    // Announce one task for next sprint. One that found no room this sprint is announced again.
+    function confirmNextWork() {
+      if (isTutorial() || state.sprint >= getMaxSprints()) {
+        state.nextWork = null;
+        return;
+      }
+      if (state.nextWork && !state.workItems.includes(state.nextWork)) return;
+      const budget = getWorkBudget(state.sprint + 1);
+      state.nextWork = null;
+      while (budget >= 2 && !state.nextWork) {
+        const candidate = generateWorkItem();
+        if (candidate.cost <= budget) state.nextWork = candidate;
+      }
+      if (state.nextWork) state.workHistory.push(state.nextWork.name);
     }
 
     // =========================================================================
@@ -1692,31 +2381,115 @@
       showTrendCursor(plot, Number(plot.dataset.index ?? state.telemetry.length - 1) + step);
     }
 
+    // Flaws opened and closed in each sprint. Opened is whatever explains the change in the open count, so
+    // it includes new, returning, hidden, and acquired flaws. The ones you started with are not counted.
+    function getFlawFlow() {
+      return state.telemetry.slice(1).map((d, i) => {
+        const before = state.telemetry[i];
+        const closed = d.fixed - before.fixed;
+        return { sprint: d.sprint, closed, opened: d.openCves - before.openCves + closed };
+      });
+    }
+
+    function renderFlowChart() {
+      const flow = getFlawFlow();
+      if (flow.length === 0) return '';
+      const total = key => flow.reduce((sum, d) => sum + d[key], 0);
+      const kept = flow.filter(d => d.closed >= d.opened).length;
+      const first = state.telemetry[0].openCves;
+      const left = state.telemetry[state.telemetry.length - 1].openCves;
+      const flaws = n => `${n} open ${n === 1 ? 'finding' : 'findings'}`;
+      const max = Math.max(4, Math.ceil(Math.max(...flow.map(d => Math.max(d.opened, d.closed))) / 4) * 4);
+      const summary = `You started with ${flaws(first)}. Since then, ${total('opened')} more opened and ${total('closed')} were closed, leaving ${left}.`;
+      const bar = (key, d) => `<span class="flow-bar ${key}" style="height:${(d[key] / max) * 100}%"></span>`;
+      return `
+        <figure id="flow-chart" class="p-4 rounded-xl bg-gray-950/70 border border-gray-800 min-w-0 mt-3">
+          <figcaption class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-3">
+            <span class="text-sm font-semibold text-gray-200">Findings opened and closed each sprint</span>
+            <span class="flow-key text-sm text-gray-300"><span><i class="opened"></i>Opened</span><span><i class="closed"></i>Closed</span></span>
+            <span class="text-sm font-mono text-gray-400">Kept up in <span class="text-white font-bold">${kept} of ${flow.length}</span> ${flow.length === 1 ? 'sprint' : 'sprints'}</span>
+          </figcaption>
+          <div class="flex gap-2">
+            <div class="flex flex-col justify-between items-end h-40 text-sm font-mono text-gray-400 leading-none">
+              ${[max, max / 2, 0].map(t => `<span>${t}</span>`).join('')}
+            </div>
+            <div class="trend-plot flow-plot relative flex-1 min-w-0 h-40" tabindex="0" role="img"
+              aria-label="Findings opened and closed each sprint. ${summary} Use the left and right arrow keys to read each sprint, or open the chart data table."
+              onpointermove="moveFlowCursor(this, event)" onpointerleave="hideFlowCursor(this)" onblur="hideFlowCursor(this)" onfocus="showFlowCursor(this, ${flow.length - 1})" onkeydown="stepFlowCursor(this, event)">
+              ${flow.map(d => `<div class="flow-sprint">${bar('opened', d)}${bar('closed', d)}</div>`).join('')}
+              <div class="trend-tip hidden"></div>
+            </div>
+          </div>
+          <div class="flex justify-between mt-2 pl-8 text-sm font-mono text-gray-400">
+            <span>Sprint ${flow[0].sprint}</span><span>Sprint ${flow[flow.length - 1].sprint}</span>
+          </div>
+          <p id="flow-summary" class="mt-2 text-base text-gray-300">${summary}</p>
+        </figure>`;
+    }
+
+    function showFlowCursor(plot, index) {
+      const flow = getFlawFlow();
+      const i = Math.max(0, Math.min(flow.length - 1, index));
+      const { sprint, opened, closed } = flow[i];
+      const x = ((i + 0.5) / flow.length) * 100;
+      const change = opened - closed;
+      const tip = plot.querySelector('.trend-tip');
+      plot.dataset.index = i;
+      plot.querySelectorAll('.flow-sprint').forEach((el, n) => el.classList.toggle('active', n === i));
+      tip.innerHTML = `<strong>${opened} opened, ${closed} closed</strong><div>Sprint ${sprint}</div><div>${change > 0 ? `Fell behind by ${change}` : change < 0 ? `Gained ground by ${-change}` : 'Kept pace'}</div>`;
+      tip.classList.remove('hidden');
+      // Beside the sprint, but never past the edge of the plot
+      const at = (x / 100) * plot.clientWidth;
+      const left = x > 50 ? at - tip.offsetWidth - 16 : at + 16;
+      tip.style.left = `${Math.max(0, Math.min(plot.clientWidth - tip.offsetWidth, left))}px`;
+    }
+
+    function moveFlowCursor(plot, e) {
+      const rect = plot.getBoundingClientRect();
+      showFlowCursor(plot, Math.floor(((e.clientX - rect.left) / rect.width) * getFlawFlow().length));
+    }
+
+    function hideFlowCursor(plot) {
+      plot.querySelector('.trend-tip').classList.add('hidden');
+      plot.querySelectorAll('.flow-sprint.active').forEach(el => el.classList.remove('active'));
+    }
+
+    function stepFlowCursor(plot, e) {
+      const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      showFlowCursor(plot, Number(plot.dataset.index ?? getFlawFlow().length - 1) + step);
+    }
+
     function renderRunCharts() {
+      const flow = getFlawFlow();
       const peak = Math.max(...state.telemetry.map(d => d.openCves));
       const backlogMax = Math.max(4, Math.ceil(peak / 4) * 4);
-      const rows = state.telemetry.map(d => `
+      const rows = state.telemetry.map((d, i) => `
         <tr class="border-t border-gray-800">
           <td class="py-1 pr-3">${d.sprint === 0 ? 'Start' : d.sprint}</td>
           <td class="py-1 pr-3">${d.trust}%</td>
           <td class="py-1 pr-3">${d.openCves}</td>
+          <td class="py-1 pr-3">${i === 0 ? '' : flow[i - 1].opened}</td>
+          <td class="py-1 pr-3">${i === 0 ? '' : flow[i - 1].closed}</td>
           <td class="py-1">${d.event ? TREND_EVENT_LABELS[d.event] : ''}</td>
         </tr>`).join('');
       return `
         <div class="my-6">
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
             ${buildTrendChart({ key: 'trust', title: 'Business Trust', color: '#10b981', max: 100, suffix: '%' })}
-            ${buildTrendChart({ key: 'openCves', title: 'Open flaws at sprint end', color: '#22d3ee', max: backlogMax })}
+            ${buildTrendChart({ key: 'openCves', title: 'Open findings at sprint end', color: '#22d3ee', max: backlogMax })}
           </div>
           <div class="flex flex-wrap items-center gap-x-4 gap-y-1 mt-3 text-sm font-mono text-gray-400">
             <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-red-500"></span>Security incident</span>
             <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rotate-45 bg-amber-500"></span>Targeted scanning</span>
           </div>
+          ${renderFlowChart()}
           <details class="mt-3">
             <summary class="text-sm text-cyan-400 hover:text-cyan-300 cursor-pointer">Show chart data</summary>
             <div class="mt-2 max-h-[420px] overflow-y-auto">
               <table class="w-full text-left text-sm font-mono text-gray-300">
-                <thead class="text-gray-400"><tr><th class="py-1 pr-3">Sprint</th><th class="py-1 pr-3">Trust</th><th class="py-1 pr-3">Open flaws</th><th class="py-1">Event</th></tr></thead>
+                <thead class="text-gray-400"><tr><th class="py-1 pr-3">Sprint</th><th class="py-1 pr-3">Trust</th><th class="py-1 pr-3">Open findings</th><th class="py-1 pr-3">Opened</th><th class="py-1 pr-3">Closed</th><th class="py-1">Event</th></tr></thead>
                 <tbody>${rows}</tbody>
               </table>
             </div>
@@ -1728,20 +2501,73 @@
     // =========================================================================
     // 10. GAME ACTIONS
     // =========================================================================
-    function startGame(mode = 'standard') {
+    function startGame(mode = 'standard', scenarioId = null) {
       playSound('click');
+      undoStack = [];
       state = createInitialState(mode);
+      state.scenarioId = scenarioId;
       state.gameState = 'playing';
+      const scenario = getScenario();
+      state.capacity = getSprintCapacity();
+      if (scenario && scenario.trust) state.trust = scenario.trust;
 
-      // Initial sprint 1 always spawns 2 CVEs with allowVendorDelay = false
-      state.cves = sortCves(isTutorial() ? buildTutorialFlaws() : [generateCve(false), generateCve(false)]);
+      // Initial sprint 1 always spawns 2 CVEs with allowVendorDelay = false, unless a scenario sets its own
+      if (scenario && scenario.setup) scenario.setup();
+      else state.cves = isTutorial() ? buildTutorialFlaws() : [generateCve(false), generateCve(false)];
+      state.cves = sortCves(state.cves);
       state.workItems = isTutorial() ? buildTutorialWork() : generateWorkItemsForBudget(state.capacity, []);
-      addLog(`New run: ${{ tutorial: 'Your First 90 Days', standard: 'Standard (26 sprints)', endless: 'Endless' }[mode]}.`, 'system');
-      addLog(`Sprint 1 started with 2 flaws and ${state.workItems.length} required task(s).`, 'info');
+      confirmNextWork();
+      state.startedWith = { flaws: state.cves.length, trust: state.trust };
+      addLog(`New run: ${scenario ? `${scenario.name} (26 sprints)` : { tutorial: 'Your First 90 Days', standard: 'Standard (26 sprints)', endless: 'Endless' }[mode]}.`, 'system');
+      addLog(`Sprint 1 started with ${state.cves.length} findings and ${state.workItems.length} required task(s).`, 'info');
       recordTelemetry(null, 0);
       saveTutorialCheckpoint();
       window.scrollTo(0, 0);
       render();
+    }
+
+    function playAgain() {
+      startGame(state.gameMode, state.scenarioId);
+    }
+
+    // The list of scenarios, reached from the opening screen
+    function openScenarios() {
+      playSound('click');
+      state = createInitialState('standard');
+      state.gameState = 'scenarios';
+      render();
+      window.scrollTo(0, 0);
+    }
+
+    function goToStart() {
+      playSound('click');
+      state = createInitialState('standard');
+      render();
+      window.scrollTo(0, 0);
+    }
+
+    // Everything done this sprint, newest last, as { label, state before it }. All chance is in endSprint(),
+    // so taking an action back can't reveal anything or re-roll a result. Keep it that way: an action
+    // that uses Math.random() or shows hidden information must not be undoable.
+    let undoStack = [];
+
+    // Call in every action, once it is certain to happen and before it changes anything
+    function rememberForUndo(label) {
+      undoStack.push({ label, before: structuredClone(state) });
+    }
+
+    function undoLastAction() {
+      if (state.gameState !== 'playing' || undoStack.length === 0) return;
+      playSound('click');
+      state = undoStack.pop().before;
+      render();
+      const btn = document.getElementById('undo-btn');
+      if (btn && !btn.disabled) btn.focus({ preventScroll: true });
+    }
+
+    function spendTime(cost, on) {
+      state.capacity -= cost;
+      state.stats.timeSpent[on] += cost;
     }
 
     function patchCve(cveId, btnEl) {
@@ -1755,11 +2581,11 @@
       }
 
       playSound('click');
-      state.capacity -= cost;
+      rememberForUndo(`Patch ${getComponent(cve)}`);
+      spendTime(cost, 'flaws');
       state.patchTimeSavedThisSprint += getPatchSaving(cve.cvss);
       noteIncidentResponse(cve);
-      noteDecision(cve, !willBreach(cve));
-      const patchAgeDays = Math.max(1, (cve.age + 0.5) * DAYS_PER_SPRINT);
+      const patchAgeDays = getDaysOnWatch(cve, 0.5);
       state.stats.cvesPatched += 1;
       state.stats.totalPatchAgeDays += patchAgeDays;
 
@@ -1777,7 +2603,7 @@
       dropCveFromRelease(cve);
 
 
-      const trustNote = trustBonus > 0 ? `, +${trustBonus} Trust for fixing an urgent flaw in time` : '';
+      const trustNote = trustBonus > 0 ? `, +${trustBonus} Trust for fixing an urgent finding in time` : '';
       const deltaSuffix = trustBonus > 0 ? ` / +${trustBonus} Trust` : '';
 
       if (fixedIn) {
@@ -1804,7 +2630,8 @@
       }
 
       playSound('click');
-      state.capacity -= IMAGE_REBUILD_COST;
+      rememberForUndo(`Rebuild ${imgName}`);
+      spendTime(IMAGE_REBUILD_COST, 'flaws');
       entry.builtRelease = rel;
       entry.pendingRelease = null;
       addLog(`Rebuilt ${imgName}:${rel.version} (-${IMAGE_REBUILD_COST} time). Its containers still run ${entry.currentVersion} until you deploy.`, 'cyan');
@@ -1824,7 +2651,8 @@
       }
 
       playSound('click');
-      state.capacity -= cost;
+      rememberForUndo(`Deploy ${imgName}`);
+      spendTime(cost, 'flaws');
 
       // Only remove open CVEs whose id is explicitly bundled in rel.cveIds
       const bundledIds = new Set(rel.cveIds);
@@ -1834,8 +2662,7 @@
       let totalTrustBonus = 0;
       for (const m of resolved) {
         noteIncidentResponse(m);
-        noteDecision(m, !willBreach(m));
-        const patchAgeDays = Math.max(1, (m.age + 0.5) * DAYS_PER_SPRINT);
+        const patchAgeDays = getDaysOnWatch(m, 0.5);
         state.stats.cvesPatched += 1;
         state.stats.totalPatchAgeDays += patchAgeDays;
         if (earnsEscalationBonus(m)) {
@@ -1858,16 +2685,16 @@
       }
       resolved.forEach(dropCveFromRelease);
 
-      const trustNote = totalTrustBonus > 0 ? `, +${totalTrustBonus} Trust for fixing urgent flaws in time` : '';
+      const trustNote = totalTrustBonus > 0 ? `, +${totalTrustBonus} Trust for fixing urgent findings in time` : '';
       const deltaTrust = totalTrustBonus > 0 ? ` / +${totalTrustBonus} Trust` : '';
 
       const remainingOnImage = state.cves.filter(c => c.sourceImage === imgName);
       if (remainingOnImage.length === 0) {
         if (!state.taintedImages[imgName]) entry.pendingRelease = null; // Nothing left for a newer image to correct
-        addLog(`Deployed ${imgName}:${rel.version} (-${cost} time). New containers replaced the old ones, clearing ${resolved.length} flaw(s)${trustNote}.`, 'cyan');
+        addLog(`Deployed ${imgName}:${rel.version} (-${cost} time). New containers replaced the old ones, clearing ${resolved.length} finding(s)${trustNote}.`, 'cyan');
         spawnDelta(btnEl, `Deployed!${deltaTrust}`, 'text-cyan-300 bg-cyan-950/90 border border-cyan-700/60');
       } else {
-        addLog(`Deployed ${imgName}:${rel.version} (-${cost} time). New containers replaced the old ones, clearing ${resolved.length} flaw(s)${trustNote}. ${remainingOnImage.length} flaw(s) on this image are still open.`, 'warn');
+        addLog(`Deployed ${imgName}:${rel.version} (-${cost} time). New containers replaced the old ones, clearing ${resolved.length} finding(s)${trustNote}. ${remainingOnImage.length} finding(s) on this image are still open.`, 'warn');
         spawnDelta(btnEl, `Deployed!${deltaTrust} (${remainingOnImage.length} left)`, 'text-amber-300 bg-amber-950/90 border border-amber-700/60');
       }
       render();
@@ -1888,18 +2715,20 @@
       }
     }
 
-    function toggleException(cveId, btnEl) {
+    // remembered: true when it is part of an action that can already be undone as a whole
+    function toggleException(cveId, btnEl, remembered = false) {
       const cve = state.cves.find(c => c.id === cveId);
-      if (!cve || (!cve.isExcepted && !willBreach(cve))) return; // Before the due sprint, use requestAcceptance
+      if (!cve || (!cve.isExcepted && !willBreach(cve))) return; // Before the due sprint, plan a fix or mitigate
       playSound('click');
+      if (!remembered) rememberForUndo(`${cve.isExcepted ? 'Stop accepting' : 'Accept'} risk in ${getComponent(cve)}`);
       cve.isExcepted = !cve.isExcepted;
       if (cve.isExcepted) {
         if (cve.sourceImage && state.taintedImages[cve.sourceImage]) {
           cve.sourceTaintedAtException = true;
-          addLog(`Accepted the risk of ${cve.name} (-${getExceptionTrustCost(cve)} Trust this sprint${cve.mitigated ? '' : `, rising by ${EXCEPTION_TRUST_STEP} each sprint`}). It is still open to attack, and the image "${cve.sourceImage}" is still vulnerable.`, 'warn');
+          addLog(`Accepted the risk of ${cve.name} (-${getExceptionTrustCost(cve)} Trust this sprint${cve.mitigated ? '' : `, rising by ${getExceptionRise(cve)} each sprint`}). It is still open to attack, and the image "${cve.sourceImage}" is still vulnerable.`, 'warn');
         } else {
           cve.sourceTaintedAtException = false;
-          addLog(`Accepted the risk of ${cve.name} (-${getExceptionTrustCost(cve)} Trust this sprint${cve.mitigated ? '' : `, rising by ${EXCEPTION_TRUST_STEP} each sprint`}). It is still open to attack.`, 'warn');
+          addLog(`Accepted the risk of ${cve.name} (-${getExceptionTrustCost(cve)} Trust this sprint${cve.mitigated ? '' : `, rising by ${getExceptionRise(cve)} each sprint`}). It is still open to attack.`, 'warn');
         }
         spawnDelta(btnEl, `Deadline paused (-${getExceptionTrustCost(cve)} Trust${cve.mitigated ? '' : ', rising'})`, 'text-purple-200 bg-purple-950/90 border border-purple-600/70');
       } else {
@@ -1923,7 +2752,8 @@
       }
 
       playSound('click');
-      state.capacity -= item.cost;
+      rememberForUndo(item.plain);
+      spendTime(item.cost, 'business');
       item.completed = true;
 
       state.trust = Math.min(INITIAL_HEALTH, state.trust + WORK_COMPLETE_TRUST_BONUS);
@@ -1933,26 +2763,30 @@
       render();
     }
 
+    // Deferring with too little Trust would end the run on the spot, which is never what the player wants
+    function canDeferWork(item) {
+      return state.trust > getWorkDeferralCost(item);
+    }
+
     function deferWork(workId, btnEl) {
       const item = state.workItems.find(w => w.id === workId);
       if (!item || item.completed || item.deferredThisSprint) return;
+      if (!canDeferWork(item)) {
+        spawnDelta(btnEl, 'Not enough Trust', 'text-red-300 bg-red-950/90 border border-red-700/60');
+        return;
+      }
 
       playSound('click');
+      rememberForUndo(`Defer: ${item.plain}`);
       const trustCost = getWorkDeferralCost(item);
-      state.trust = Math.max(0, state.trust - trustCost);
+      state.trust -= trustCost;
       item.deferredThisSprint = true;
       item.deferredCount += 1;
       state.stats.workDeferred += 1;
 
       addLog(`Deferred "${item.name}" (-${trustCost} Trust). Deferring it again will cost twice as much.`, 'warn');
       spawnDelta(btnEl, `-${trustCost} Trust`, 'text-red-300 bg-red-950/90 border border-red-700/60');
-
-      if (state.trust <= 0) {
-        recordTelemetry(null);
-        triggerEnd('gameover');
-      } else {
-        render();
-      }
+      render();
     }
 
     // Accepting a risk with a mitigation plan. Only for flaws nobody can fix yet: otherwise the plan is to fix it.
@@ -1960,38 +2794,10 @@
       return cve.vendorDelay > 0 && !cve.mitigated;
     }
 
-    // Whether this flaw can be put forward for acceptance before it is due
-    function canRequestAcceptance(cve) {
-      return isShown('requests') && !cve.isExcepted && !cve.acceptRequested && !willBreach(cve);
-    }
-
-    // File early, and the acceptance is approved in time: it starts by itself when the flaw comes due.
-    function requestAcceptance(cveId, btnEl) {
-      const cve = state.cves.find(c => c.id === cveId);
-      if (!cve || !canRequestAcceptance(cve)) return false;
-      if (state.reviewsLeft < 1) {
-        spawnDelta(btnEl, 'No reviews left this sprint', 'text-red-300 bg-red-950/90 border border-red-700/60');
-        return false;
-      }
-      playSound('click');
-      state.reviewsLeft -= 1;
-      cve.acceptRequested = true;
-      cve.requestedAtSprint = state.sprint;
-      addLog(`Requested risk acceptance for ${cve.name}. It will start when the flaw is due, and costs nothing until then.`, 'info');
-      spawnDelta(btnEl, 'Approved for its due date', 'text-purple-200 bg-purple-950/90 border border-purple-600/70');
-      render();
-      return true;
-    }
-
-    function cancelRequest(cveId, btnEl) {
-      const cve = state.cves.find(c => c.id === cveId);
-      if (!cve || !cve.acceptRequested) return;
-      playSound('click');
-      cve.acceptRequested = false;
-      if (cve.requestedAtSprint === state.sprint) state.reviewsLeft += 1;
-      addLog(`Cancelled the risk acceptance request for ${cve.name}.`, 'info');
-      spawnDelta(btnEl, 'Request cancelled', 'text-gray-200 bg-gray-800 border border-gray-600');
-      render();
+    // With no fix to plan for, mitigating early is the plan. It is the only thing that prepares an
+    // exception in advance: a flaw that can be fixed should be fixed.
+    function canMitigateEarly(cve) {
+      return isShown('earlyMitigation') && canMitigate(cve) && !cve.isExcepted && !willBreach(cve);
     }
 
     function acceptWithMitigation(cveId, btnEl) {
@@ -2001,45 +2807,43 @@
         spawnDelta(btnEl, 'No time left', 'text-red-300 bg-red-950/90 border border-red-700/60');
         return;
       }
-      const early = canRequestAcceptance(cve);
-      if (early && !requestAcceptance(cveId, btnEl)) return;
-      state.capacity -= MITIGATION_COST;
+      const early = canMitigateEarly(cve);
+      rememberForUndo(`Mitigate ${getComponent(cve)}`);
+      spendTime(MITIGATION_COST, 'flaws');
       cve.mitigated = true;
       addLog(`Put a mitigation plan in place for ${cve.name} (-${MITIGATION_COST} time). An attack is much less likely, but the flaw is still open.`, 'success');
-      if (!cve.isExcepted && !cve.acceptRequested) {
-        toggleException(cveId, btnEl);
+      if (early) cve.exceptionReady = true;
+      if (!cve.isExcepted && !early) {
+        toggleException(cveId, btnEl, true);
         return;
       }
-      if (!early) {
-        playSound('click');
-        spawnDelta(btnEl, 'Mitigation in place', 'text-emerald-300 bg-emerald-950/90 border border-emerald-700/60');
-      }
+      playSound('click');
+      spawnDelta(btnEl, 'Mitigation in place', 'text-emerald-300 bg-emerald-950/90 border border-emerald-700/60');
       render();
     }
 
-    // Count each flaw once: was it fixed, or its acceptance approved, before its due sprint?
-    // Flaws that were due as soon as they appeared or were escalated are left out.
-    function noteDecision(cve, early) {
-      if (cve.decided) return;
-      cve.decided = true;
-      if (early) state.stats.decidedEarly += 1;
-      else if (cve.hadNotice) state.stats.decidedLate += 1;
-    }
-
-    // At the start of a sprint, approved acceptances begin for flaws that are now due
-    function startApprovedAcceptances() {
+    // At the start of a sprint: exceptions prepared by early mitigation begin for flaws that are now due.
+    // If the fix arrived first, there is nothing left to excuse, so the flaw should be fixed like any other.
+    function startReadyExceptions() {
       let started = 0;
       for (const cve of state.cves) {
-        if (!willBreach(cve)) continue;
-        noteDecision(cve, Boolean(cve.acceptRequested));
-        if (!cve.acceptRequested) continue;
-        cve.acceptRequested = false;
-        cve.acceptanceApproved = true;
-        cve.isExcepted = true;
-        started += 1;
-        addLog(`Approved risk acceptance started for ${cve.name} (-${getExceptionTrustCost(cve)} Trust this sprint). Its deadline is paused.`, 'info');
+        if (!cve.exceptionReady) continue;
+        if (willBreach(cve)) {
+          cve.exceptionReady = false;
+          cve.acceptanceApproved = true;
+          cve.isExcepted = true;
+          started += 1;
+          addLog(`The exception for ${cve.name} started (-${getExceptionTrustCost(cve)} Trust this sprint). Its deadline is paused.`, 'info');
+        } else if (cve.vendorDelay <= 0) {
+          cve.exceptionReady = false;
+        }
       }
       return started;
+    }
+
+    // Half the team attends each session, so a course only helps once its last session is done
+    function getTrainingSessions(tier = TRAINING_TREE[state.trainUnlocked]) {
+      return { total: tier.cost / TRAINING_COST, done: state.trainProgress / TRAINING_COST };
     }
 
     function investTraining(btnEl) {
@@ -2049,7 +2853,8 @@
         return;
       }
       playSound('click');
-      state.capacity -= TRAINING_COST;
+      rememberForUndo(`Train ${TRAINING_TREE[state.trainUnlocked].short}`);
+      spendTime(TRAINING_COST, 'investing');
       state.trainProgress += TRAINING_COST;
 
       const currentTier = TRAINING_TREE[state.trainUnlocked];
@@ -2061,8 +2866,9 @@
         pushBanner(`Training finished: ${currentTier.name}`, `${currentTier.benefit}. +${CAPABILITY_MILESTONE_TRUST_BONUS} Trust.`, 'emerald');
         spawnDelta(btnEl, `${currentTier.short} finished! +${CAPABILITY_MILESTONE_TRUST_BONUS} Trust`, 'text-emerald-300 bg-emerald-950/90 border border-emerald-700/60');
       } else {
-        addLog(`Training in progress: ${currentTier.name} (${state.trainProgress} of ${currentTier.cost} time).`, 'info');
-        spawnDelta(btnEl, `${state.trainProgress} of ${currentTier.cost} time`, 'text-emerald-300 bg-emerald-950/90 border border-emerald-700/60');
+        const { total, done } = getTrainingSessions();
+        addLog(`${currentTier.name}: session ${done} of ${total} done (-${TRAINING_COST} time). Half the team is trained, and the other half still makes the same mistakes. Finish the course to get the benefit.`, 'info');
+        spawnDelta(btnEl, 'Half the team trained', 'text-emerald-300 bg-emerald-950/90 border border-emerald-700/60');
       }
       render();
     }
@@ -2074,7 +2880,8 @@
         return;
       }
       playSound('click');
-      state.capacity -= AUTOMATION_COST;
+      rememberForUndo(`Automate ${AUTOMATION_TREE[state.autoUnlocked + state.autoQueued].short}`);
+      spendTime(AUTOMATION_COST, 'investing');
       const tier = AUTOMATION_TREE[state.autoUnlocked + state.autoQueued];
       state.autoQueued += 1;
       addLog(`Automation started: ${tier.name} (ready next sprint).`, 'cyan');
@@ -2121,21 +2928,18 @@
       { id: 'trust', label: 'Average Trust', better: 'high', cuts: [90, 80, 70, 55], show: v => `${Math.round(v)}%`,
         good: 'You kept the company confident in your team all the way through.',
         fix: 'Trust ran low. Invest earlier, so later sprints don\'t overwhelm you.' },
-      { id: 'days', label: 'Average days flaws stayed open', better: 'low', cuts: [21, 28, 38, 50], show: v => `${Math.round(v)} days`,
-        good: 'You closed flaws quickly, which gave attackers little time to use them.',
-        fix: 'Flaws stayed open a long time. Automated Patching and image deploys clear them faster.' },
+      { id: 'days', label: 'Average days findings stayed open', better: 'low', cuts: [21, 28, 38, 50], show: v => `${Math.round(v)} days`,
+        good: 'You closed findings quickly, which gave attackers little time to use the flaws.',
+        fix: 'Findings stayed open a long time. Automated Patching and image deploys clear them faster.' },
       { id: 'missed', label: 'Missed deadlines and skipped work', better: 'low', perYear: true, cuts: [0, 1, 3, 6], show: v => `${v}`,
         good: 'You met your commitments to the rest of the company.',
         fix: 'Too many commitments were missed. Check what is due before you end each sprint.' },
-      { id: 'accepted', label: 'Risks accepted', better: 'low', perYear: true, cuts: [5, 15, 30, 50], show: (v, r) => `${r.risksAccepted}, for ${v} ${v === 1 ? 'sprint' : 'sprints'} in total`,
-        good: 'You fixed problems instead of postponing them.',
-        fix: 'You accepted a lot of risk. That buys time, but the flaws stay open and the cost keeps rising.' },
-      { id: 'decided', label: 'Flaws decided before their due sprint', better: 'high', cuts: [95, 88, 78, 65], show: v => `${Math.round(v)}%`,
-        good: 'You planned ahead, fixing flaws or getting risks approved before they were due.',
-        fix: 'Many flaws reached their due date without a decision. Fix them earlier, or request acceptance in advance.' },
-      { id: 'exposed', label: 'Internet-facing flaws left open without mitigation', better: 'low', cuts: [1.5, 2.5, 4, 6], show: v => `${v.toFixed(1)} per sprint`,
+      { id: 'accepted', label: 'Risks accepted although a fix existed', better: 'low', perYear: true, cuts: [2, 6, 14, 26], show: (v, r) => `${v} ${v === 1 ? 'sprint' : 'sprints'}${r.acceptedSprints > v ? ` (and ${r.acceptedSprints - v} waiting for a vendor)` : ''}`,
+        good: 'You kept exceptions for findings that had no fix yet.',
+        fix: 'You accepted risks that could have been fixed. Fix those before they are due, so an exception isn\'t needed.' },
+      { id: 'exposed', label: 'Internet-facing findings left open without mitigation', better: 'low', cuts: [1.5, 2.5, 4, 6], show: v => `${v.toFixed(1)} per sprint`,
         good: 'You left attackers very little to reach from the internet.',
-        fix: 'Internet-facing flaws were often left open. Fix those first when severity is equal, and add a mitigation plan when there is no fix yet.' },
+        fix: 'Internet-facing findings were often left open. Fix those first when severity is equal, and add a mitigation plan when there is no fix yet.' },
       { id: 'cameBack', label: 'Flaws that came back', better: 'low', perYear: true, cuts: [0, 2, 5, 10], show: v => `${v}`,
         good: 'You fixed images at the source, so flaws stayed fixed.',
         fix: 'Flaws kept returning. Deploy a corrected image instead of patching each container.' },
@@ -2149,19 +2953,18 @@
       const s = state.stats;
       const n = s.sprintsCompleted;
       if (n < REVIEW_MIN_SPRINTS) return null;
-      const openDays = state.cves.reduce((sum, c) => sum + Math.max(1, c.age * DAYS_PER_SPRINT), 0);
+      const openDays = state.cves.reduce((sum, c) => sum + getDaysOnWatch(c), 0);
       const raw = {
         trust: state.score / n,
         days: (s.totalPatchAgeDays + openDays) / Math.max(1, s.cvesPatched + state.cves.length),
         missed: s.slaBreaches,
-        accepted: s.acceptedSprints,
-        decided: 100 * s.decidedEarly / Math.max(1, s.decidedEarly + s.decidedLate),
+        accepted: s.avoidableSprints,
         incidents: s.aiAttacksHit,
         exposed: s.exposedLeftOpen / n,
         cameBack: s.reintroducedCves
       };
       const rows = REVIEW_MEASURES.map(m => {
-        if (m.ungraded) return { ...m, value: m.show(raw[m.id], s) };
+        if (m.ungraded || raw[m.id] === null) return { ...m, value: m.show(raw[m.id], s) };
         // Counts are graded at a full year's pace, so short and Endless runs are judged fairly
         const graded = m.perYear ? raw[m.id] * STANDARD_MAX_SPRINTS / n : raw[m.id];
         const passed = m.cuts.findIndex(cut => (m.better === 'high' ? graded >= cut : graded <= cut + 0.001));
@@ -2179,14 +2982,14 @@
       const tone = { A: 'bg-emerald-600 text-white', B: 'bg-teal-700 text-white', C: 'bg-amber-500 text-gray-950', D: 'bg-orange-600 text-white', F: 'bg-red-600 text-white' };
       return `
         <section id="year-review" class="mt-6">
-          <h3 class="text-xl font-bold text-white">${state.gameMode === 'standard' && state.gameState === 'victory' ? 'Your year-end review' : 'Your review'}</h3>
+          <h3 class="text-xl font-bold text-white">${isYearLong() && state.gameState === 'victory' ? 'Your year-end review' : 'Your review'}</h3>
           <div class="mt-2">
             ${review.rows.map(r => `
               <div class="flex items-center justify-between gap-4 py-2 border-b border-gray-800">
                 <span class="text-base text-gray-200">${r.label}</span>
-                <span class="flex items-center gap-3 shrink-0">
+                <span class="review-value flex items-center gap-3 shrink-0">
                   <span class="text-base text-white font-semibold text-right">${r.value}</span>
-                  ${r.grade ? `<span class="w-8 py-0.5 rounded text-center text-base font-bold ${tone[r.grade]}">${r.grade}</span>` : '<span class="w-8 text-center text-gray-400" title="Not graded: attacks are partly luck">&ndash;</span>'}
+                  ${r.grade ? `<span class="w-8 py-0.5 rounded text-center text-base font-bold ${tone[r.grade]}">${r.grade}</span>` : '<span class="w-8 text-center text-gray-400" title="Not graded">&ndash;</span>'}
                 </span>
               </div>`).join('')}
           </div>
@@ -2196,7 +2999,69 @@
       `;
     }
 
-    // Personal bests live in this browser only
+    // Security never gets all of the team's time. This shows what it did get.
+    const TIME_SHARES = [
+      { id: 'business', label: 'Work for the business', color: '#f59e0b' },
+      { id: 'flaws', label: 'Fixing flaws', color: '#38bdf8' },
+      { id: 'investing', label: 'Training and automation', color: '#8b5cf6' },
+      { id: 'unused', label: 'Unused', color: '#6b7280' }
+    ];
+
+    function renderTimeSplit() {
+      const spent = state.stats.timeSpent;
+      const total = TIME_SHARES.reduce((sum, t) => sum + spent[t.id], 0);
+      if (total === 0) return '';
+      const shares = TIME_SHARES.map(t => ({ ...t, pct: Math.round(100 * spent[t.id] / total) })).filter(t => t.pct > 0);
+      return `
+        <section id="time-split" class="mt-6">
+          <h3 class="text-xl font-bold text-white">Where your team's time went</h3>
+          <div class="time-bar" aria-hidden="true">${shares.map(t => `<span style="flex:${t.pct};background:${t.color}" title="${t.label}: ${t.pct}%"></span>`).join('')}</div>
+          <ul class="time-key">${shares.map(t => `<li><span class="time-dot" style="background:${t.color}"></span><strong>${t.pct}%</strong> ${t.label}</li>`).join('')}</ul>
+        </section>`;
+    }
+
+    // What happened just after a completed year. It never changes Trust or score.
+    const EPILOGUE_LINES = [
+      'Fortunately, you were on vacation.',
+      'Your out-of-office reply handled it beautifully.',
+      'The incident call had 43 people on it. You were not one of them.',
+      'Someone suggested buying a new tool.'
+    ];
+
+    function isFinalSprint() {
+      return isYearLong() && state.sprint >= getMaxSprints();
+    }
+
+    function renderEpilogue() {
+      if (state.gameState !== 'victory' || !state.epilogue) return '';
+      const { attack, openFlaws, line } = state.epilogue;
+      const story = attack
+        ? `Attackers got in through ${attack.component}, using ${attack.external ? 'an internet-facing' : 'an internal'} ${attack.severity} ${attack.cvss.toFixed(1)} flaw that had been open for ${attack.daysOpen} days. It would have cost ${attack.dmg} Trust. ${line}`
+        : openFlaws === 0
+          ? 'Nothing happened, because you left nothing to find. You live to defend another day.'
+          : `Nothing happened, despite the ${openFlaws} open ${openFlaws === 1 ? 'finding' : 'findings'} you left behind. You live to defend another day.`;
+      return `
+        <section id="epilogue" class="scenario-note mt-6" style="--tone:${attack ? '#f87171' : '#34d399'}">
+          <h2>Two weeks later...</h2>
+          <p>${story}</p>
+          <p class="text-sm text-gray-400">This happened after your year ended, so it doesn't affect your Trust or score.</p>
+        </section>`;
+    }
+
+    // One line on how a scenario turned out
+    function renderScenarioOutcome() {
+      const scenario = getScenario();
+      if (!scenario) return '';
+      const { flaws, trust } = state.startedWith;
+      const count = n => `${n} open ${n === 1 ? 'finding' : 'findings'}`;
+      return `<p id="scenario-outcome" class="mt-6 text-base text-gray-200"><span class="font-semibold text-white">${scenario.name}:</span> you started with ${count(flaws)} and ${trust}% Trust, and finished with ${count(state.cves.length)} and ${state.trust}% Trust.</p>`;
+    }
+
+    // Personal bests live in this browser only. Each scenario has its own.
+    function getScoreKey(mode = state.gameMode, scenarioId = state.scenarioId) {
+      return mode === 'scenario' ? `scenario:${scenarioId}` : mode;
+    }
+
     function getBestScores() {
       try {
         return JSON.parse(localStorage.getItem('vulnGameBest')) || {};
@@ -2207,11 +3072,11 @@
 
     function recordBestScore() {
       const best = getBestScores();
-      const previous = best[state.gameMode] || 0;
+      const previous = best[getScoreKey()] || 0;
       state.previousBest = previous;
       state.isNewBest = state.score > previous;
       if (!state.isNewBest) return;
-      best[state.gameMode] = state.score;
+      best[getScoreKey()] = state.score;
       try { localStorage.setItem('vulnGameBest', JSON.stringify(best)); } catch (e) { /* storage unavailable */ }
     }
 
@@ -2221,6 +3086,7 @@
     function endSprint() {
       if (state.gameState !== 'playing') return;
       playSound('click');
+      undoStack = []; // What happens next is final
 
       // 1. Clear active banners
       state.banners = [];
@@ -2236,9 +3102,9 @@
       };
       const statsBefore = { ...state.stats };
       const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+      state.stats.timeSpent.unused += state.capacity;
       state.stats.exposedLeftOpen += state.cves.filter(c => c.context === 'External' && !c.mitigated).length;
       let patchesReleased = 0;
-      let imagesPublished = 0;
       if (state.patchTimeSavedThisSprint > 0) {
         recap.news.push(`Automated Patching saved ${state.patchTimeSavedThisSprint} time`);
         state.stats.patchTimeSaved += state.patchTimeSavedThisSprint;
@@ -2267,16 +3133,22 @@
       let exceptionCount = 0;
       for (const cve of state.cves) {
         const exceptionCost = getExceptionTrustCost(cve); // Before the delay ticks down, to match the forecast
+        const avoidable = isAvoidable(cve);
         if (cve.vendorDelay > 0) {
           cve.vendorDelay -= 1;
           if (cve.vendorDelay === 0) {
             patchesReleased += 1;
+            cve.fixSprint = state.sprint + 1; // The first sprint it can be fixed in
             addLog(`A fix is now available for ${cve.name}.`, 'cyan');
           }
         }
         if (cve.isExcepted) {
           if (cve.sprintsExcepted === 0) state.stats.risksAccepted += 1;
           state.stats.acceptedSprints += 1;
+          if (avoidable) {
+            state.stats.avoidableSprints += 1;
+            cve.sprintsAvoidable = (cve.sprintsAvoidable || 0) + 1;
+          }
           exceptionTrustDrain += exceptionCost;
           exceptionCount += 1;
           cve.sprintsExcepted += 1;
@@ -2296,12 +3168,16 @@
       }
       if (exceptionTrustDrain > 0) {
         state.trust -= exceptionTrustDrain;
-        addLog(`Accepted risks cost ${exceptionTrustDrain} Trust (${exceptionCount} flaw(s)).`, 'warn');
+        addLog(`Accepted risks cost ${exceptionTrustDrain} Trust (${exceptionCount} finding(s)).`, 'warn');
       }
 
       // 5. Threat Events
+      // The player can't respond to anything after the last sprint of a year, so nothing here
+      // costs Trust then. An attack is told as an epilogue instead.
       let telemetryEvent = null;
       let aiFired = false;
+      const yearCloses = isFinalSprint();
+      state.epilogue = yearCloses ? { attack: null, openFlaws: state.cves.length, line: pick(EPILOGUE_LINES) } : null;
 
       if (state.cves.length > 0 && state.aiEventCooldown <= 0) {
         let pSafe = 1.0;
@@ -2319,23 +3195,28 @@
           const contained = state.trainUnlocked >= 2 && target.origin === 'code';
           const fullDmg = Math.max(6, Math.floor(target.cvss * DAMAGE_MULTIPLIER * ctxMult * 1.5));
           const dmg = contained ? Math.ceil(fullDmg * THREAT_MODEL_DAMAGE_MULTIPLIER) : fullDmg;
-          state.trust -= dmg;
-          target.aiSpiked = true;
-          target.incidentAtSprint = state.sprint;
-          startEscalationClock(target);
-          state.aiEventCooldown = AI_EVENT_COOLDOWN_SPRINTS;
-          state.stats.aiAttacksHit += 1;
-          recap.trust.push({ label: 'security incident', amount: -dmg });
-          telemetryEvent = 'ai';
-          aiFired = true;
+          if (yearCloses) {
+            state.epilogue.attack = { component: getComponent(target), external: target.context === 'External', severity: getSeverity(target.cvss), cvss: target.cvss, daysOpen, dmg };
+          } else {
+            state.trust -= dmg;
+            target.aiSpiked = true;
+            target.incidentAtSprint = state.sprint;
+            startEscalationClock(target);
+            state.aiEventCooldown = AI_EVENT_COOLDOWN_SPRINTS;
+            state.stats.aiAttacksHit += 1;
+            recap.trust.push({ label: `security incident through ${getComponent(target)}`, amount: -dmg });
+            recap.news.push(`attackers used ${target.context === 'External' ? 'an internet-facing' : 'an internal'} ${getSeverity(target.cvss)} ${target.cvss.toFixed(1)} flaw, open for ${daysOpen} days: ${target.plain.charAt(0).toLowerCase()}${target.plain.slice(1)}`);
+            telemetryEvent = 'ai';
+            aiFired = true;
 
-          playSound('alert');
-          addLog(`SECURITY INCIDENT: an AI-powered attack got in through ${target.name}, open for ${daysOpen} days (-${dmg} Trust). Its deadline is now next sprint.`, 'error');
-          pushBanner('Security incident', `An AI-powered attack got in through ${target.context === 'External' ? 'an internet-facing' : 'a'} flaw in ${getComponent(target)}, open for ${daysOpen} days (-${dmg} Trust).${contained ? ` Threat modeling contained the damage, saving ${fullDmg - dmg} Trust.` : ''} Close it this sprint for +${ESCALATION_RESOLVE_TRUST_BONUS} Trust. Its deadline is now this sprint.`, 'red');
+            playSound('alert');
+            addLog(`SECURITY INCIDENT: an AI-powered attack got in through ${target.name}, open for ${daysOpen} days (-${dmg} Trust). Its deadline is now next sprint.`, 'error');
+            pushBanner('Security incident', `An AI-powered attack got in through ${target.context === 'External' ? 'an internet-facing' : 'a'} flaw in ${getComponent(target)}, open for ${daysOpen} days (-${dmg} Trust).${contained ? ` Threat modeling contained the damage, saving ${fullDmg - dmg} Trust.` : ''} Close it this sprint for +${ESCALATION_RESOLVE_TRUST_BONUS} Trust. Its deadline is now this sprint.`, 'red');
+          }
         }
       }
 
-      if (!aiFired && state.aiEventCooldown <= 0 && !isTutorial()) {
+      if (!aiFired && state.aiEventCooldown <= 0 && !isTutorial() && !yearCloses) {
         const eligible = state.cves.filter(c => c.cvss < 7.0 && !c.aiSpiked && !c.businessCritical);
         if (eligible.length > 0 && Math.random() < EDGE_PROBING_CHANCE) {
           // Priority: External > lowest CVSS
@@ -2366,8 +3247,8 @@
         state.trust += PERFECT_SPRINT_BONUS;
         state.stats.perfectSprints += 1;
         recap.trust.push({ label: 'perfect sprint', amount: PERFECT_SPRINT_BONUS });
-        addLog(`Perfect sprint! Every flaw fixed and all required work done (+${PERFECT_SPRINT_BONUS} Trust).`, 'success');
-        pushBanner(`Perfect Sprint ${state.sprint}!`, `You finished sprint ${state.sprint} with every flaw fixed and all required work done. +${PERFECT_SPRINT_BONUS} Trust. The new sprint's flaws are below.`, 'green');
+        addLog(`Perfect sprint! Every finding closed and all required work done (+${PERFECT_SPRINT_BONUS} Trust).`, 'success');
+        pushBanner(`Perfect Sprint ${state.sprint}!`, `You finished sprint ${state.sprint} with every finding closed and all required work done. +${PERFECT_SPRINT_BONUS} Trust. The new sprint's findings are below.`, 'green');
       }
 
       // 7. Apply Trust & record telemetry
@@ -2476,10 +3357,11 @@
           `Recreated from an image that still has the flaw you patched: ${cameBack.join(', ')}. Rebuild and deploy to stop it for good.`, 'amber');
       }
 
-      state.capacity = INITIAL_CAPACITY;
-      state.reviewsLeft = ACCEPTANCE_REVIEWS_PER_SPRINT;
+      state.capacity = getSprintCapacity();
+
       const baseSpawn = 2 + (state.sprint * CVE_GROWTH_PER_SPRINT) + (Math.random() * 1.4);
-      const spawnCount = Math.max(1, Math.floor(baseSpawn));
+      const extraFlaws = getScenario() && getScenario().extraFlaws;
+      const spawnCount = Math.max(1, Math.floor(baseSpawn)) + (extraFlaws ? extraFlaws(state.sprint) : 0);
       const trainingEffects = { prevented: 0, caught: 0 };
       let visibleSpawns = 0;
       if (isTutorial()) {
@@ -2502,7 +3384,9 @@
         }
       }
       if (trainingEffects.prevented > 0) recap.news.push(`training prevented ${plural(trainingEffects.prevented, 'flaw', 'flaws')} in your code`);
-      if (trainingEffects.caught > 0) recap.news.push(`code review caught ${plural(trainingEffects.caught, 'Critical flaw', 'Critical flaws')} before release`);
+      if (trainingEffects.caught > 0) recap.news.push(`code review caught ${plural(trainingEffects.caught, 'flaw', 'flaws')} before release`);
+      const scenario = getScenario();
+      if (scenario && scenario.events && scenario.events[state.sprint]) scenario.events[state.sprint](recap);
       runSecurityChampions(recap);
       state.cves = sortCves(state.cves);
 
@@ -2514,8 +3398,49 @@
         }
       }
 
-      // Publish Base Image Updates: for each sourceImage with patchable open CVEs (vendorDelay <= 0)
-      // OR that is currently tainted with no open delayed CVEs blocking a clean rebuild
+      const imagesPublished = publishImageUpdates();
+
+      // Golden Image Pipeline does the rebuild step by itself
+      if (state.autoUnlocked >= 3) {
+        for (const imgName of SOURCE_IMAGES) {
+          const reg = state.imageRegistry[imgName];
+          if (!reg.pendingRelease) continue;
+          reg.builtRelease = reg.pendingRelease;
+          reg.pendingRelease = null;
+          addLog(`Golden Image Pipeline rebuilt ${imgName}:${reg.builtRelease.version}. It is ready to deploy.`, 'cyan');
+        }
+      }
+
+      // Merge deferred + new work items (variable count, capped at 60% of sprint Capacity)
+      state.workItems = isTutorial()
+        ? [...(getTutorialSprint().keepsDeferredWork ? nextWorkItems : []), ...buildTutorialWork()]
+        : generateWorkItemsForBudget(state.capacity, nextWorkItems, state.nextWork);
+      confirmNextWork();
+
+      // Hidden shadow CVEs are deliberately left out of the counts the player sees
+      const exceptionsStarted = startReadyExceptions();
+      if (exceptionsStarted > 0) recap.news.push(plural(exceptionsStarted, 'mitigated finding is now due, so its exception started', 'mitigated findings are now due, so their exceptions started'));
+      const surfaced = state.stats.shadowDiscovered - statsBefore.shadowDiscovered;
+      const respawned = state.stats.reintroducedCves - statsBefore.reintroducedCves;
+      recap.trustAfter = state.trust;
+      recap.news.push(plural(visibleSpawns, 'new finding since last sprint', 'new findings since last sprint'));
+      if (surfaced > 0) recap.news.push(plural(surfaced, 'hidden flaw found', 'hidden flaws found'));
+      if (respawned > 0) recap.news.push(plural(respawned, 'flaw came back', 'flaws came back'));
+      if (patchesReleased > 0) recap.news.push(plural(patchesReleased, 'fix now available', 'fixes now available'));
+      if (imagesPublished > 0 && isShown('source')) recap.news.push(state.autoUnlocked >= 3
+        ? plural(imagesPublished, 'image rebuilt automatically', 'images rebuilt automatically')
+        : plural(imagesPublished, 'image fix available', 'image fixes available'));
+
+      addLog(`Sprint ${state.sprint} started: ${visibleSpawns} new finding(s), ${state.workItems.length} required task(s), ${state.capacity} team time.`, 'system');
+      saveTutorialCheckpoint();
+      render();
+      if (isTutorial()) window.scrollTo(0, 0);
+    }
+
+    // Publish Base Image Updates: for each sourceImage with patchable open CVEs (vendorDelay <= 0)
+    // OR that is currently tainted with no open delayed CVEs blocking a clean rebuild
+    function publishImageUpdates() {
+      let imagesPublished = 0;
       for (const imgName of SOURCE_IMAGES) {
         const patchableIds = state.cves
           .filter(c => c.sourceImage === imgName && c.vendorDelay <= 0)
@@ -2538,47 +3463,13 @@
               publishedAtSprint: state.sprint
             };
             const label = patchableIds.length > 0
-              ? `fixes ${patchableIds.length} open flaw(s)`
+              ? `fixes ${patchableIds.length} open finding(s)`
               : 'stops patched flaws coming back';
             addLog(`Image fix available: ${imgName}:${nextVer} (${label}).`, 'cyan');
           }
         }
       }
-
-      // Golden Image Pipeline does the rebuild step by itself
-      if (state.autoUnlocked >= 3) {
-        for (const imgName of SOURCE_IMAGES) {
-          const reg = state.imageRegistry[imgName];
-          if (!reg.pendingRelease) continue;
-          reg.builtRelease = reg.pendingRelease;
-          reg.pendingRelease = null;
-          addLog(`Golden Image Pipeline rebuilt ${imgName}:${reg.builtRelease.version}. It is ready to deploy.`, 'cyan');
-        }
-      }
-
-      // Merge deferred + new work items (variable count, capped at 60% of sprint Capacity)
-      state.workItems = isTutorial()
-        ? [...(getTutorialSprint().keepsDeferredWork ? nextWorkItems : []), ...buildTutorialWork()]
-        : generateWorkItemsForBudget(state.capacity, nextWorkItems);
-
-      // Hidden shadow CVEs are deliberately left out of the counts the player sees
-      const acceptancesStarted = startApprovedAcceptances();
-      if (acceptancesStarted > 0) recap.news.push(plural(acceptancesStarted, 'approved acceptance started', 'approved acceptances started'));
-      const surfaced = state.stats.shadowDiscovered - statsBefore.shadowDiscovered;
-      const respawned = state.stats.reintroducedCves - statsBefore.reintroducedCves;
-      recap.trustAfter = state.trust;
-      recap.news.push(plural(visibleSpawns, 'new flaw', 'new flaws'));
-      if (surfaced > 0) recap.news.push(plural(surfaced, 'hidden flaw found', 'hidden flaws found'));
-      if (respawned > 0) recap.news.push(plural(respawned, 'flaw came back', 'flaws came back'));
-      if (patchesReleased > 0) recap.news.push(plural(patchesReleased, 'fix now available', 'fixes now available'));
-      if (imagesPublished > 0 && isShown('source')) recap.news.push(state.autoUnlocked >= 3
-        ? plural(imagesPublished, 'image rebuilt automatically', 'images rebuilt automatically')
-        : plural(imagesPublished, 'image fix available', 'image fixes available'));
-
-      addLog(`Sprint ${state.sprint} started: ${visibleSpawns} new flaw(s), ${state.workItems.length} required task(s), ${state.capacity} team time.`, 'system');
-      saveTutorialCheckpoint();
-      render();
-      if (isTutorial()) window.scrollTo(0, 0);
+      return imagesPublished;
     }
 
     // =========================================================================
@@ -2612,19 +3503,24 @@
       const nextAutoTier = !autoMaxed ? AUTOMATION_TREE[state.autoUnlocked + state.autoQueued] : null;
       const vulnerableImages = SOURCE_IMAGES.filter(i => state.taintedImages[i] || state.cves.some(c => c.sourceImage === i)).length;
 
-      const pips = Array.from({ length: INITIAL_CAPACITY }, (_, i) =>
+      const fullCapacity = getSprintCapacity();
+      const pips = Array.from({ length: fullCapacity }, (_, i) =>
         `<span class="w-1.5 h-5 rounded-sm ${i < state.capacity ? 'bg-cyan-400' : 'bg-gray-700'}"></span>`).join('');
       const link = 'px-2 py-2 text-base text-gray-300 hover:text-white underline underline-offset-4';
+      const sessionsNow = trainMaxed ? null : getTrainingSessions();
+      // Shorter when it can't be afforded, so the header doesn't wrap as time runs out
+      const trainLabel = trainMaxed || state.capacity < TRAINING_COST ? 'Train' : `Train: ${nextTrainTier.short}${sessionsNow.total > 1 ? (sessionsNow.done === 0 ? ', 1st half' : ', 2nd half') : ''}`;
 
       const autoSteps = AUTOMATION_TREE.map((tier, i) => {
         const on = i < state.autoUnlocked;
         const queued = !on && i < state.autoUnlocked + state.autoQueued;
-        return `<span title="${tier.name}: ${tier.benefit}" class="cursor-help ${on ? 'text-cyan-300 font-semibold' : queued ? 'text-cyan-200' : 'text-gray-400'}">${on ? '&#10003; ' : ''}${tier.short}${queued ? ' (next sprint)' : ''}</span>`;
+        return `<span title="${tier.name}. ${tier.about ? `${tier.about}. ` : ''}${tier.benefit}." class="cursor-help ${on ? 'text-cyan-300 font-semibold' : queued ? 'text-cyan-200' : 'text-gray-400'}">${on ? '&#10003; ' : ''}${tier.short}${queued ? ' (next sprint)' : ''}</span>`;
       }).join('');
       const trainSteps = TRAINING_TREE.map((tier, i) => {
         const on = i < state.trainUnlocked;
-        const progress = i === state.trainUnlocked && state.trainProgress > 0 ? ` ${state.trainProgress}/${tier.cost}` : '';
-        return `<span title="${tier.name}. ${tier.benefit}" class="cursor-help ${on ? 'text-emerald-300 font-semibold' : progress ? 'text-emerald-200' : 'text-gray-400'}">${on ? '&#10003; ' : ''}${tier.short}${progress}</span>`;
+        const sessions = getTrainingSessions(tier);
+        const progress = i === state.trainUnlocked && state.trainProgress > 0; // The button says which session is next
+        return `<span title="${tier.name}. ${tier.about ? `${tier.about}. ` : ''}${tier.benefit}.${on ? '' : progress ? ' Half the team is trained. It starts working when the other half is too.' : sessions.total > 1 ? ` ${sessions.total} sessions, half the team in each. It starts working when the last one is done.` : ' One session for the whole team.'}" class="cursor-help ${on ? 'text-emerald-300 font-semibold' : progress ? 'text-emerald-200' : 'text-gray-400'}">${on ? '&#10003; ' : ''}${tier.short}</span>`;
       }).join('');
 
       header.innerHTML = `
@@ -2639,7 +3535,7 @@
             <div id="time-pill" class="flex items-center gap-2.5" title="Team time left this sprint. It refills every sprint and does not carry over.">
               <span class="text-base text-gray-300">Team time</span>
               <span class="flex gap-0.5" aria-hidden="true">${pips}</span>
-              <span class="text-lg font-bold text-white font-mono">${state.capacity}/${INITIAL_CAPACITY}</span>
+              <span class="text-lg font-bold text-white font-mono">${state.capacity}/${fullCapacity}</span>
             </div>
             <div class="text-base text-gray-300" title="Every sprint adds the Trust you finish it with">Score <span class="font-bold text-white font-mono">${state.score}</span></div>
             ${isShown('source') ? `<div class="text-base ${vulnerableImages > 0 ? 'text-amber-300' : 'text-gray-300'}" title="Images whose running version has a known flaw, including any you patched around instead of deploying a corrected one">Vulnerable images <span class="font-bold font-mono">${vulnerableImages}</span></div>` : ''}
@@ -2652,11 +3548,11 @@
           ${isShown('invest') ? `
           <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pt-2 border-t border-gray-800">
             <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm">
-              <button data-action="train" onclick="investTraining(this)" title="${trainMaxed ? 'All training finished' : `Next: ${nextTrainTier.name}. ${nextTrainTier.benefit}.`}" ${trainMaxed || state.capacity < TRAINING_COST ? 'disabled' : ''} class="${BTN_SECONDARY}">${trainMaxed ? 'Training done' : timeLabel('Train', TRAINING_COST)}</button>
+              <button data-action="train" onclick="investTraining(this)" title="${trainMaxed ? 'All training finished' : `${nextTrainTier.name}. ${nextTrainTier.about ? `${nextTrainTier.about}. ` : ''}${nextTrainTier.benefit}.${sessionsNow.total > 1 ? ' Half the team attends each session, so it starts working when the last one is done.' : ''}`}" ${trainMaxed || state.capacity < TRAINING_COST ? 'disabled' : ''} class="${BTN_SECONDARY}">${trainMaxed ? 'Training done' : timeLabel(trainLabel, TRAINING_COST)}</button>
               ${trainSteps}
             </div>
             <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm">
-              <button data-action="automate" onclick="queueAutomation(this)" title="${autoMaxed ? 'All automation finished or on its way' : `Next: ${nextAutoTier.name}. ${nextAutoTier.benefit}. Ready next sprint.`}" ${autoMaxed || state.capacity < AUTOMATION_COST ? 'disabled' : ''} class="${BTN_SECONDARY}">${autoMaxed ? 'Automation done' : timeLabel('Automate', AUTOMATION_COST)}</button>
+              <button data-action="automate" onclick="queueAutomation(this)" title="${autoMaxed ? 'All automation finished or on its way' : `Next: ${nextAutoTier.name}. ${nextAutoTier.about ? `${nextAutoTier.about}. ` : ''}${nextAutoTier.benefit}. Ready next sprint.`}" ${autoMaxed || state.capacity < AUTOMATION_COST ? 'disabled' : ''} class="${BTN_SECONDARY}">${autoMaxed ? 'Automation done' : timeLabel('Automate', AUTOMATION_COST)}</button>
               ${autoSteps}
             </div>
           </div>` : ''}
@@ -2693,6 +3589,7 @@
 
       const forecast = getSprintForecast();
       const guide = getTutorialGuide();
+      const risk = getBacklogRisk();
       const parts = [
         ...forecast.losses.map(l => `${l.count} ${l.label} <span class="text-red-400 font-bold">-${l.trust}</span>`),
         ...(forecast.perfect ? [`perfect sprint <span class="text-emerald-400 font-bold">+${PERFECT_SPRINT_BONUS}</span>`] : []),
@@ -2707,10 +3604,13 @@
             <div id="sprint-forecast" class="flex flex-wrap items-center gap-x-4 text-base text-gray-300">
               <span>If you end now: <span class="${tone} font-bold">${forecast.lethal ? 'Trust hits 0, run over' : `Trust ${state.trust}% &rarr; ${forecast.endTrust}%`}</span></span>
               ${parts.map(p => `<span class="hidden sm:inline">${p}</span>`).join('')}
-              ${state.cves.length > 0 && isShown('attacks') ? '<span class="hidden sm:inline text-sm text-gray-400">Attacks not included</span>' : ''}
+              ${state.cves.length > 0 && isFinalSprint() ? '<span id="backlog-risk">Final sprint: attacks after this don\'t affect your score</span>' : state.cves.length > 0 && isShown('attacks') ? `<span id="backlog-risk" title="The chance that one of your ${state.cves.length} open findings is attacked. It grows with every finding and every sprint they stay open. An attack would cost Trust on top of this forecast.">Plus attack risk: <span class="${risk.cls} font-bold">${risk.label}</span> <span class="hidden sm:inline">(${state.cves.length} open ${state.cves.length === 1 ? 'finding' : 'findings'})</span></span>` : ''}
             </div>
           </div>
+          <div class="action-buttons">
+          <button id="undo-btn" class="undo-btn" onclick="undoLastAction()" ${undoStack.length === 0 ? 'disabled title="Nothing to undo this sprint"' : `title="Undo: ${undoStack[undoStack.length - 1].label}. You can go back as far as the start of this sprint."`}><strong>Undo</strong>${undoStack.length > 0 ? `<span>${undoStack[undoStack.length - 1].label}</span>` : ''}</button>
           <button data-action="next" onclick="requestEndSprint()" ${!canEndSprint() ? 'disabled title="Finish the highlighted step first"' : ''} class="shrink-0 px-5 sm:px-7 py-3 rounded-lg text-base sm:text-lg font-bold transition disabled:bg-gray-800 disabled:text-gray-400 disabled:cursor-not-allowed ${forecast.lethal ? 'bg-red-600 hover:bg-red-500 text-white' : 'bg-cyan-600 hover:bg-cyan-500 text-white'}">Next Sprint</button>
+          </div>
         </div>
       `;
     }
@@ -2835,7 +3735,7 @@
               ${calm ? '' : '<button id="intro-toggle" class="intro-toggle" onclick="toggleIntro()">Replay intro</button>'}
             </div>
             <p class="text-base text-gray-400 max-w-xl mx-auto mt-3 leading-relaxed">
-              You run security for a growing company. Every two weeks, new weaknesses turn up in your software, and you can't fix them all. Choose what to fix first, what to leave open, and what to invest in. Lose the company's trust and you're out.
+              You run security for a growing company. New weaknesses keep turning up in your software, and the rest of the business wants your team's time too. Every two weeks, decide what to fix now, what to leave for later, and when to invest in your team. Lose the company's trust and you're out.
             </p>
             <button onclick="startGame('tutorial')" class="group mt-8 w-full max-w-xl mx-auto block p-5 rounded-xl bg-emerald-950/50 hover:bg-emerald-900/50 border border-emerald-500/50 text-left transition">
               <div class="flex items-center justify-between mb-1.5">
@@ -2852,7 +3752,14 @@
                 </div>
                 <p class="text-sm text-gray-400 group-hover:text-gray-300">Keep the company's trust for a full year.${bestLine('standard')}</p>
               </button>
-              <button onclick="startGame('endless')" class="group p-5 rounded-xl bg-gray-800/60 hover:bg-gray-800 border border-gray-700 hover:border-purple-500/60 text-left transition">
+              <button onclick="openScenarios()" class="group p-5 rounded-xl bg-gray-800/60 hover:bg-gray-800 border border-amber-500/50 text-left transition">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-base font-bold text-white">Scenarios</span>
+                  <span style="background: rgba(245, 158, 11, 0.2)" class="text-sm font-mono px-2 py-0.5 rounded text-amber-300">26 SPRINTS</span>
+                </div>
+                <p class="text-sm text-gray-400 group-hover:text-gray-300">Inherit someone else's backlog, survive a merger, and more.</p>
+              </button>
+              <button onclick="startGame('endless')" style="grid-column: 1 / -1" class="group p-5 rounded-xl bg-gray-800/60 hover:bg-gray-800 border border-gray-700 hover:border-purple-500/60 text-left transition">
                 <div class="flex items-center justify-between mb-1.5">
                   <span class="text-base font-bold text-white">Endless Mode</span>
                   <span class="text-sm font-mono px-2 py-0.5 rounded bg-purple-500/20 text-purple-300">NO LIMIT</span>
@@ -2871,6 +3778,11 @@
         return;
       }
 
+      if (state.gameState === 'scenarios') {
+        main.innerHTML = renderScenarioList();
+        return;
+      }
+
       if (state.gameState === 'tutorial-failed') {
         main.innerHTML = renderTutorialFailed();
         return;
@@ -2886,10 +3798,10 @@
 
         const metrics = [
           { label: 'Outcome', value: isWin ? 'VICTORY' : (state.resigned ? 'RESIGNED' : 'DEFEAT'), cls: isWin ? 'text-emerald-400' : 'text-red-400' },
-          { label: 'Sprints Survived', value: state.gameMode === 'standard' ? `${state.sprint}/${STANDARD_MAX_SPRINTS}` : `${state.sprint}`, cls: 'text-white' },
+          { label: 'Sprints Survived', value: isYearLong() ? `${state.sprint}/${STANDARD_MAX_SPRINTS}` : `${state.sprint}`, cls: 'text-white' },
           { label: 'Final Trust', value: `${state.trust}%`, cls: state.trust > 50 ? 'text-emerald-400' : 'text-red-400' },
-          { label: 'Flaws Fixed', value: state.stats.cvesPatched, cls: 'text-cyan-300' },
-          { label: 'Flaws Still Open', value: state.cves.length, cls: 'text-amber-300' },
+          { label: 'Findings Closed', value: state.stats.cvesPatched, cls: 'text-cyan-300' },
+          { label: 'Findings Still Open', value: state.cves.length, cls: 'text-amber-300' },
           { label: 'Required Work Done', value: state.stats.workDone, cls: 'text-emerald-300' },
           { label: 'Work Deferred', value: state.stats.workDeferred, cls: 'text-purple-300' },
           { label: 'Perfect Sprints', value: state.stats.perfectSprints, cls: 'text-emerald-400' },
@@ -2915,18 +3827,27 @@
               <div>
                 <div class="text-sm font-mono uppercase tracking-widest ${isWin ? 'text-emerald-400' : 'text-red-400'}">How It Went</div>
                 <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">${isWin ? 'You Made It Through the Year' : (state.resigned ? 'You Resigned' : 'You Lost the Company\'s Trust')}</h2>
-                <p id="final-score" class="mt-2 text-lg text-gray-200">Score <span class="text-2xl font-bold text-white font-mono">${state.score.toLocaleString('en-US')}</span>${state.gameMode === 'standard' ? ` <span class="text-gray-400">of ${(STANDARD_MAX_SPRINTS * INITIAL_HEALTH).toLocaleString('en-US')}</span>` : ''}
+                <p id="final-score" class="mt-2 text-lg text-gray-200">Score <span class="text-2xl font-bold text-white font-mono">${state.score.toLocaleString('en-US')}</span>${isYearLong() ? ` <span class="text-gray-400">of ${(STANDARD_MAX_SPRINTS * INITIAL_HEALTH).toLocaleString('en-US')}</span>` : ''}
                   <span class="ml-2 text-base ${state.isNewBest ? 'text-emerald-400 font-semibold' : 'text-gray-300'}">${state.isNewBest ? (state.previousBest > 0 ? `New personal best! Before: ${state.previousBest.toLocaleString('en-US')}` : 'Your first score to beat') : `Personal best: ${state.previousBest.toLocaleString('en-US')}`}</span></p>
                 <p class="text-sm text-gray-400">Every sprint adds the Trust you finished it with.</p>
               </div>
-              <button onclick="startGame('${state.gameMode}')" class="px-5 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-base font-bold transition shadow-lg">
-                Play Again
-              </button>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="playAgain()" class="px-5 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-base font-bold transition shadow-lg">
+                  Play Again
+                </button>
+                <button data-action="menu" onclick="goToStart()" class="${BTN_SECONDARY}">Main Menu</button>
+              </div>
             </div>
 
             ${state.recap && state.recap.sprint === state.sprint ? `<div class="mt-6">${renderRecap(state.recap)}</div>` : ''}
 
+            ${renderScenarioOutcome()}
+
+            ${renderEpilogue()}
+
             ${renderReview()}
+
+            ${renderTimeSplit()}
 
             ${renderRunCharts()}
 
@@ -2951,8 +3872,7 @@
             </div>
 
             <div class="mt-6 flex flex-wrap gap-2">
-              <button onclick="startGame('standard')" class="px-4 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-200 text-sm font-semibold transition">New Standard Run</button>
-              <button onclick="startGame('endless')" class="px-4 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-200 text-sm font-semibold transition">New Endless Run</button>
+              <button data-action="menu" onclick="goToStart()" class="px-4 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-200 text-sm font-semibold transition">Main Menu</button>
               <button onclick="openLog()" class="px-4 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-200 text-sm font-semibold transition">View Full Log</button>
             </div>
           </section>
@@ -2979,12 +3899,13 @@
                     <span>${item.category}: ${item.name}</span>
                     ${item.deferredCount > 0 ? `<span class="text-purple-300">Deferred ${item.deferredCount}x</span>` : ''}
                   </div>
+                  ${WORK_REQUESTS[item.name] ? `<p class="text-base text-gray-300 mt-0.5"><span class="text-gray-400">${WORK_REQUESTS[item.name][0]}:</span> &ldquo;${WORK_REQUESTS[item.name][1]}&rdquo;</p>` : ''}
                   <div class="text-sm text-gray-400 mt-0.5">Earns +${WORK_COMPLETE_TRUST_BONUS} Trust. Costs ${SLA_BREACH_WORK_PENALTY} Trust if ignored.</div>
                 </div>
                 ${handled ? '' : `
                 <div class="flex flex-wrap gap-2 shrink-0">
                   <button data-action="work" onclick="executeWork('${item.id}', this)" ${state.capacity < item.cost ? 'disabled' : ''} class="${BTN_PRIMARY}">${timeLabel('Do it', item.cost)}</button>
-                  ${isShown('defer') ? `<button data-action="defer" title="Move this to next sprint. It costs twice as much each time." onclick="deferWork('${item.id}', this)" class="${BTN_SECONDARY}">Defer <span class="font-normal">(-${getWorkDeferralCost(item)} Trust)</span></button>` : ''}
+                  ${isShown('defer') ? `<button data-action="defer" ${canDeferWork(item) ? 'title="Move this to next sprint. It costs twice as much each time."' : 'disabled title="You don\'t have enough Trust left to defer this"'} onclick="deferWork('${item.id}', this)" class="${BTN_SECONDARY}">Defer <span class="font-normal">(-${getWorkDeferralCost(item)} Trust)</span></button>` : ''}
                 </div>`}
               </div>
             `;
@@ -3034,7 +3955,8 @@
           cve.context === 'External' ? chip(ICONS.globe, 'Internet-facing', 'bg-rose-900 text-rose-100 font-semibold', 'Attackers can reach this directly. An attack or a missed deadline here costs 50% more Trust.') : '',
           cve.aiSpiked ? chip(ICONS.alert, 'Linked to an incident', 'bg-red-900 text-red-100 font-semibold', 'Attackers got in through this flaw, so its deadline was shortened') : '',
           cve.businessCritical ? chip(ICONS.eye, 'Deadline shortened: targeted scanning seen', 'bg-amber-900 text-amber-100 font-semibold', 'Monitoring caught someone looking for this flaw') : '',
-          cve.acceptRequested ? chip(ICONS.check, 'Acceptance approved, starts when due', 'bg-purple-950 text-purple-200', 'It costs nothing until the flaw is due. If you fix the flaw first, the request lapses.') : '',
+          cve.exceptionReady ? chip(ICONS.check, 'Exception ready if it comes due first', 'bg-purple-950 text-purple-200', 'It costs nothing until the finding is due. If the fix arrives first, apply it instead.') : '',
+          cve.isExcepted && cve.fixSprint ? chip(ICONS.alert, state.sprint > getExceptionExpiry(cve) ? 'Exception expired: a fix exists' : 'Fix has arrived: apply it', 'bg-amber-900 text-amber-100 font-semibold', `The reason for this exception is gone. Its cost starts to rise after sprint ${getExceptionExpiry(cve)}.`) : '',
           cve.mitigated ? chip(ICONS.shield, 'Mitigation in place', 'bg-emerald-950 text-emerald-200', 'A temporary control, such as a firewall rule, makes an attack much less likely. Accepting the risk stays at 1 Trust a sprint. The flaw still needs fixing.') : '',
           cve.vendorDelay > 0
             ? chip(ICONS.hourglass, `No fix yet (${cve.vendorDelay} ${cve.vendorDelay === 1 ? 'sprint' : 'sprints'})`, 'bg-cyan-950 text-cyan-200 font-semibold', 'The software vendor has not released a patch')
@@ -3044,6 +3966,7 @@
             `Attack likelihood: ${risk >= 0.15 ? 'high' : risk >= 0.08 ? 'raised' : 'low for now'}. It climbs every sprint this stays open${cve.context === 'External' ? ', twice as fast because it is internet-facing' : ''}${cve.isExcepted ? '. Accepting the risk does not stop this' : ''}.`),
           imageFindings > 1 ? chip(ICONS.cap, `${imageFindings} findings on this image`, neutral, 'Rebuilding the image can clear several of them at once') : '',
           cve.reintroduced ? chip(ICONS.refresh, 'Came back from its image', 'bg-violet-950 text-violet-200 font-semibold', 'It was patched in a container before, but the image still had the flaw') : '',
+          cve.arrival ? chip(ICONS.flag, cve.arrival, neutral, 'It was open before it became yours. Its deadline is the one you agreed to, but its full age still raises the odds of an attack.') : '',
           cve.shadowAsset ? chip(ICONS.search, 'Found on an unrecorded system', 'bg-purple-950 text-purple-200', 'Nobody had this system on record (a shadow asset)') : ''
         ].filter(Boolean).join('');
 
@@ -3063,7 +3986,7 @@
                   <summary class="inline-block cursor-pointer text-gray-300 hover:text-white underline underline-offset-4">Technical details</summary>
                   <p class="mt-1 leading-relaxed">${cve.description}</p>
                   ${cve.trainingNotes.length > 0 ? `<p class="mt-1 text-emerald-300">${cve.trainingNotes.join(' ')}</p>` : ''}
-                  <p class="mt-1 font-code text-sm text-gray-400">${cve.name} &bull; ${cve.type} &bull; CVSS ${cve.cvss.toFixed(1)} &bull; ${cve.context}</p>
+                  <p class="mt-1 font-code text-sm text-gray-400"><span class="cursor-help" title="${getIdMeaning(cve)}">${cve.name}</span>${getScannerId(cve) ? ` &bull; ${getScannerId(cve)}` : ''} &bull; <span class="cursor-help" title="The type of weakness, not this one flaw">${CWE[cve.type]}</span> &bull; <span class="cursor-help" title="How severe the flaw is, from 0 to 10. Not how likely an attack is.">CVSS ${cve.cvss.toFixed(1)}</span> &bull; ${cve.context}</p>
                   <p class="mt-1 text-sm text-gray-400">Deadline (SLA): ${getEffectiveSLA(cve)} days, ${daysLeft < 0 ? `${-daysLeft} days over` : `${daysLeft} left`}${cve.isExcepted ? ', paused' : ''}. Missing it costs ${getCveBreachDamage(cve)} Trust.${saved > 0 ? ` Automated Patching saves ${saved} time.` : ''}</p>
                 </details>
               </div>
@@ -3072,11 +3995,10 @@
                 ${built ? `<button data-action="deploy" onclick="deployImage('${cve.sourceImage}', this)" title="Start new containers from ${cve.sourceImage} ${built.version} and destroy the old ones. Clears ${built.cveIds.length} ${built.cveIds.length === 1 ? 'finding' : 'findings'}." ${state.capacity < getDeployCost(built) ? 'disabled' : ''} class="${BTN_PRIMARY}">${timeLabel('Deploy image', getDeployCost(built))}</button>` : ''}
                 ${rebuildable ? `<button data-action="rebuild" onclick="rebuildImage('${cve.sourceImage}', this)" title="Build a corrected ${cve.sourceImage} ${rebuildable.version}. This finding stays open until you deploy it, which takes ${getDeployCost(rebuildable)} more time." ${state.capacity < IMAGE_REBUILD_COST ? 'disabled' : ''} class="${BTN_PRIMARY}">${timeLabel('Rebuild image', IMAGE_REBUILD_COST)}</button>
                 <p class="text-sm text-gray-300 md:text-center">Then ${getDeployCost(rebuildable)} time to deploy</p>` : ''}
-                ${isShown('exception') && (cve.isExcepted || dueNow) ? `<button data-action="risk" onclick="toggleException('${cve.id}', this)" title="Security teams call this an exception. It pauses the deadline and takes no team time. It costs ${getExceptionTrustCost(cve)} Trust this sprint${cve.mitigated ? ', and the mitigation plan keeps it from rising' : `, rising by ${EXCEPTION_TRUST_STEP} each sprint`}. The flaw stays open, so it can still be attacked." class="${BTN_SECONDARY}">${cve.isExcepted ? 'Stop accepting risk' : `${isRushed(cve) ? 'Rush acceptance' : 'Accept risk'} <span class="font-normal">(-${getExceptionTrustCost(cve)} Trust)</span>`}</button>` : ''}
-                ${canRequestAcceptance(cve) ? `<button data-action="request" onclick="requestAcceptance('${cve.id}', this)" title="If you won't get to this in time, ask now. The acceptance starts when the flaw is due and costs nothing until then. If you fix the flaw first, the request lapses." ${state.reviewsLeft < 1 ? 'disabled' : ''} class="${BTN_SECONDARY}">Request acceptance <span class="font-normal">(${state.reviewsLeft < 1 ? 'none left' : 'free for now'})</span></button>` : ''}
-                ${cve.vendorDelay > 0 && !dueNow && !cve.isExcepted && !isShown('requests') ? '<p class="text-base text-gray-300">Nothing to do yet: there is no fix, and it is not due.</p>' : ''}
-                ${cve.acceptRequested ? `<button data-action="cancel-request" onclick="cancelRequest('${cve.id}', this)" class="${BTN_SECONDARY}">Cancel request</button>` : ''}
-                ${isShown('exception') && canMitigate(cve) && (dueNow || cve.isExcepted || cve.acceptRequested || canRequestAcceptance(cve)) ? `<button data-action="mitigate" onclick="acceptWithMitigation('${cve.id}', this)" title="Restrict access or add a firewall rule until there is a fix. An attack through this flaw becomes ${Math.round((1 - MITIGATION_RISK_MULTIPLIER) * 100)}% less likely, and the price stays at ${EXCEPTION_TRUST_COST} Trust a sprint." ${state.capacity < MITIGATION_COST || (canRequestAcceptance(cve) && state.reviewsLeft < 1) ? 'disabled' : ''} class="${BTN_SECONDARY}">${timeLabel(cve.isExcepted || cve.acceptRequested ? 'Add mitigation plan' : dueNow ? 'Accept with mitigation' : 'Request with mitigation', MITIGATION_COST)}</button>
+                ${isShown('exception') && (cve.isExcepted || dueNow) ? `<button data-action="risk" onclick="toggleException('${cve.id}', this)" title="Security teams call this an exception. It pauses the deadline and takes no team time. It costs ${getExceptionTrustCost(cve)} Trust this sprint${cve.mitigated ? ', and the mitigation plan keeps it from rising' : `, rising by ${getExceptionRise(cve)} each sprint`}. The flaw stays open, so it can still be attacked." class="${BTN_SECONDARY}">${cve.isExcepted ? 'Stop accepting risk' : `Accept risk <span class="font-normal">(-${getExceptionTrustCost(cve)} Trust)</span>`}</button>${dueNow && isRushed(cve) ? `
+                <p class="text-sm text-gray-300 md:text-center">Includes ${RUSH_TRUST_COST} for leaving it until it was due</p>` : ''}` : ''}
+                ${cve.vendorDelay > 0 && !dueNow && !cve.isExcepted && !isShown('earlyMitigation') ? '<p class="text-base text-gray-300">Nothing to do yet: there is no fix, and it is not due.</p>' : ''}
+                ${isShown('exception') && canMitigate(cve) && (dueNow || cve.isExcepted || canMitigateEarly(cve)) ? `<button data-action="mitigate" onclick="acceptWithMitigation('${cve.id}', this)" title="Restrict access or add a firewall rule until there is a fix. An attack through this flaw becomes ${Math.round((1 - MITIGATION_RISK_MULTIPLIER) * 100)}% less likely, and the price stays at ${EXCEPTION_TRUST_COST} Trust a sprint." ${state.capacity < MITIGATION_COST ? 'disabled' : ''} class="${BTN_SECONDARY}">${timeLabel(cve.isExcepted ? 'Add mitigation plan' : dueNow ? 'Accept with mitigation' : 'Mitigate for now', MITIGATION_COST)}</button>
                 <p class="text-sm text-gray-300 md:text-center">${isRushed(cve) && dueNow && !cve.isExcepted ? `-${EXCEPTION_TRUST_COST + RUSH_TRUST_COST} Trust now, then -${EXCEPTION_TRUST_COST} a sprint` : dueNow || cve.isExcepted ? `Stays at -${EXCEPTION_TRUST_COST} Trust a sprint` : `-${EXCEPTION_TRUST_COST} Trust a sprint once due`}, and attacks are ${Math.round((1 - MITIGATION_RISK_MULTIPLIER) * 100)}% less likely</p>` : ''}
               </div>
             </div>
@@ -3085,7 +4007,7 @@
       };
 
       const cveHtml = state.cves.length === 0
-        ? `<p class="text-base text-emerald-400">Every flaw is fixed. Finish the required work too, and you earn +${PERFECT_SPRINT_BONUS} Trust for a perfect sprint.</p>`
+        ? `<p class="text-base text-emerald-400">Every finding is closed. Finish the required work too, and you earn +${PERFECT_SPRINT_BONUS} Trust for a perfect sprint.</p>`
         : groupBacklog().map(group => `
           <div data-backlog-group="${group.id}" class="space-y-2.5">
             <div class="flex flex-wrap items-baseline justify-between gap-2">
@@ -3162,26 +4084,65 @@
         <div class="space-y-7">
           <div class="space-y-3">
             ${renderCoach()}
+            ${renderHandover()}
             ${renderRecap(state.recap)}
           </div>
           <section>
             <h2 class="text-xl font-bold text-white mb-3">Required work (${state.workItems.filter(w => !w.completed && !w.deferredThisSprint).length})</h2>
             <div class="space-y-2.5">${workHtml}</div>
+            ${renderConfirmedWork()}
           </section>
           ${imagesHtml}
           <section>
             <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-3">
-              <h2 class="text-xl font-bold text-white">Open flaws (${state.cves.length})</h2>
+              <h2 class="text-xl font-bold text-white">Open findings (${state.cves.length})</h2>
               ${state.trainUnlocked > 0 ? `<span class="text-base text-emerald-300">Training is protecting your code: ${state.trainUnlocked} of ${TRAINING_TREE.length} courses</span>` : ''}
               ${state.autoUnlocked >= 1 ? '<span class="text-base text-cyan-300">Asset Management: every system on record</span>' : ''}
               ${state.autoUnlocked >= 2 ? `<span class="text-base text-cyan-300">Automated Patching: ${AUTO_PATCH_DISCOUNT} less time per fix</span>` : ''}
-              ${isShown('requests') ? `<span class="text-base text-purple-300" title="Approvers can review ${ACCEPTANCE_REVIEWS_PER_SPRINT} early requests each sprint">Acceptance reviews left: ${state.reviewsLeft}</span>` : ''}
             </div>
+            ${renderTimeSummary()}
             ${renderViewBar()}
             <div class="space-y-6">${cveHtml}</div>
           </section>
         </div>
       `;
+    }
+
+    // What a scenario throws at you, shown during its first sprint
+    function renderHandover() {
+      const scenario = getScenario();
+      if (!scenario || state.sprint > 1) return '';
+      return `
+        <section id="handover" class="scenario-note" style="--tone:${scenario.color}">
+          <h1>${scenario.name}</h1>
+          <blockquote>&ldquo;${scenario.note.text}&rdquo;<cite>${scenario.note.from}</cite></blockquote>
+          <p>${scenario.brief}</p>
+        </section>`;
+    }
+
+    function renderScenarioList() {
+      const bests = getBestScores();
+      return `
+        <section class="max-w-4xl mx-auto">
+          <button onclick="goToStart()" class="py-1 text-base text-cyan-300 hover:text-white underline underline-offset-4">Main Menu</button>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Scenarios</h1>
+          <p class="text-base text-gray-300 mt-1 leading-relaxed">Each one lasts a full year and uses the normal rules, but puts you in a tougher spot. If you're new, play Your First 90 Days and a Standard year first.</p>
+          <div class="scenario-list">
+            ${SCENARIOS.map(s => {
+              const best = bests[getScoreKey('scenario', s.id)];
+              return `
+              <article class="scenario-note" style="--tone:${s.color}">
+                <h2>${s.name}</h2>
+                <p>${s.blurb}</p>
+                <ul>${s.facts.map(f => `<li>${f}</li>`).join('')}</ul>
+                <div class="scenario-go">
+                  <button data-scenario="${s.id}" onclick="startGame('scenario', '${s.id}')" class="${BTN_PRIMARY}">Start<span class="sr-label"> ${s.name}</span></button>
+                  <span>${best ? `Personal best: ${best.toLocaleString('en-US')}` : 'Not played yet'}</span>
+                </div>
+              </article>`;
+            }).join('')}
+          </div>
+        </section>`;
     }
 
     // The lesson. The current step is in the bar at the bottom, where it is always visible.
@@ -3192,6 +4153,11 @@
         <section id="tutorial-coach" class="p-4 rounded-xl bg-gray-900 border-2 border-amber-500/50">
           <h1 class="text-2xl font-bold text-white">${script.title}</h1>
           <p class="text-lg text-gray-200 leading-relaxed mt-1">${script.intro}</p>
+          ${script.choices ? `
+          <div id="tutorial-choices" class="tutorial-choices">
+            <h2>How to choose</h2>
+            <dl>${script.choices.map(([name, text]) => `<div><dt>${name}</dt><dd>${text}</dd></div>`).join('')}</dl>
+          </div>` : ''}
           <div class="flex flex-wrap gap-x-5 mt-2 text-base">
             <button onclick="retryTutorialSprint()" class="py-1 text-cyan-300 hover:text-white underline underline-offset-4">Start this sprint again</button>
             <button onclick="leaveTutorial()" class="py-1 text-gray-300 hover:text-white underline underline-offset-4">Leave the tutorial</button>
@@ -3233,12 +4199,11 @@
     }
 
     function renderTutorialFailed() {
-      const lostAtSprintEnd = state.recap && state.recap.sprint === state.sprint;
       return `
         <section class="max-w-2xl mx-auto bg-gray-900/80 border border-gray-800 rounded-2xl p-6 sm:p-8 shadow-2xl">
           <h1 class="text-2xl font-extrabold text-white">You ran out of Trust</h1>
-          <p class="text-base text-gray-300 leading-relaxed mt-2">In the real game, your run would end here. In the tutorial you can try the sprint again. ${lostAtSprintEnd ? 'This is what it cost you:' : 'Deferring work costs Trust, and it costs twice as much each time you defer the same task.'}</p>
-          ${lostAtSprintEnd ? `<div class="mt-4">${renderRecap(state.recap)}</div>` : ''}
+          <p class="text-base text-gray-300 leading-relaxed mt-2">In the real game, your run would end here. In the tutorial you can try the sprint again. This is what it cost you:</p>
+          <div class="mt-4">${renderRecap(state.recap)}</div>
           <p class="text-base text-gray-300 leading-relaxed mt-4">Before you press Next Sprint, check the bar at the bottom and deal with the biggest number first.</p>
           <div class="flex flex-wrap gap-2 mt-6">
             <button onclick="retryTutorialSprint()" class="px-4 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-sm font-bold transition">Try this sprint again</button>
@@ -3257,16 +4222,17 @@
       return `
         <section class="max-w-2xl mx-auto bg-gray-900/80 border border-emerald-700/70 rounded-2xl p-6 sm:p-8 shadow-2xl">
           <h1 class="text-2xl font-extrabold text-white">You made it through your first 90 days</h1>
-          <p class="text-base text-gray-300 leading-relaxed mt-2">You finished with <span class="font-bold text-emerald-400">${state.trust}% Trust</span> and fixed ${state.stats.cvesPatched} flaws. This is what you learned:</p>
+          <p class="text-base text-gray-300 leading-relaxed mt-2">You finished with <span class="font-bold text-emerald-400">${state.trust}% Trust</span> and closed ${state.stats.cvesPatched} findings. This is what you learned:</p>
           <ul class="mt-4">
             ${row('A deadline is not a safety guarantee', 'It tells you when a fix is expected. Any flaw, even a low-severity one, can be attacked for as long as it is open.')}
-            ${row('Accepting a risk buys time', 'It costs more every sprint, so fix the flaw as soon as you can.')}
-            ${row('Invest early', 'New flaws arrive faster as the year goes on. Teams that never invest fall behind.')}
+            ${row('You can\'t fix everything at once', 'Fixing, investing, and required work all share the same time. Decide what gets it now and what waits.')}
+            ${row('Accepting a risk is for when you can\'t fix it', 'Either there is no fix yet, or time has run out. It costs more every sprint, so fix the flaw as soon as you can.')}
+            ${row('Invest early', 'New findings arrive faster as the year goes on. Teams that never invest fall behind.')}
             ${row('Rebuild, then deploy', 'Patching a container leaves its image vulnerable. Rebuilding corrects the image, but containers stay vulnerable until new ones replace them.')}
             ${row('Time and exposure raise the risk', 'An attack gets likelier every sprint a flaw stays open, and faster if it is internet-facing. Severity tells you how much it would hurt.')}
           </ul>
           <h2 class="text-base font-bold text-white mt-5">New in the full game</h2>
-          <p class="text-base text-gray-300 leading-relaxed mt-1">Some flaws are hidden until you have Asset Management. Monitoring may spot someone scanning for a flaw, which shortens its deadline. You can view your flaws by severity, exposure, age, or location as well as due date. You can also ask to accept a risk before a flaw is due, which costs less than rushing it.</p>
+          <p class="text-base text-gray-300 leading-relaxed mt-1">Some flaws are hidden until you have Asset Management. Monitoring may spot someone scanning for a flaw, which shortens its deadline. You can view your findings by severity, exposure, age, or location as well as due date. When a finding has no fix yet, you can mitigate it before its deadline, which costs less than accepting the risk at the last minute.</p>
           <div class="flex flex-wrap gap-2 mt-6">
             <button onclick="startGame('standard')" class="px-4 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-sm font-bold transition">Start Standard Mode</button>
             <button onclick="startGame('endless')" class="px-4 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-200 text-sm font-semibold transition">Start Endless Mode</button>
@@ -3324,22 +4290,25 @@
           `Rebuild an image: ${IMAGE_REBUILD_COST} time (free with Golden Image)`,
           `Deploy an image: ${DEPLOY_COST_PER_CONTAINER} time per container replaced`,
           `Automation: ${AUTOMATION_COST} time per step`,
-          `Training: ${TRAINING_COST} time per click`,
+          `Training: ${TRAINING_COST} time per session`,
           `Accepting a risk with mitigation: ${MITIGATION_COST} time`
         ]),
         card('Gaining Trust', 'text-emerald-400', [
           `Required work done: +${WORK_COMPLETE_TRUST_BONUS} each`,
-          `Flaw closed the sprint after an incident or alert: +${ESCALATION_RESOLVE_TRUST_BONUS}`,
+          `Finding closed the sprint after an incident or alert: +${ESCALATION_RESOLVE_TRUST_BONUS}`,
           `New Automation or Training step: +${CAPABILITY_MILESTONE_TRUST_BONUS}`,
           `Perfect sprint: +${PERFECT_SPRINT_BONUS}`
         ]),
         card('Losing Trust', 'text-red-400', [
           `Skipped work: -${SLA_BREACH_WORK_PENALTY} each`,
           'Missed deadline: severity &times; 3 (&times; 4.5 if internet-facing)',
-          `Accepted risk: -${EXCEPTION_TRUST_COST}, then ${EXCEPTION_TRUST_STEP} more each sprint`,
-          `Rushed acceptance: ${RUSH_TRUST_COST} more, once`,
-          `Accepted with no fix and no plan: ${NO_PLAN_TRUST_COST} more each sprint`,
           'Deferred work: time cost &times; 2, doubling each time'
+        ]),
+        card('Accepting a Risk', 'text-purple-300', [
+          `No fix yet, and you mitigate early: ${EXCEPTION_TRUST_COST} Trust each sprint`,
+          `No fix yet, and you don't mitigate: at least ${EXCEPTION_TRUST_COST + NO_PLAN_TRUST_COST} Trust each sprint, and rising`,
+          `A fix exists, but you accept the risk anyway: ${EXCEPTION_TRUST_COST} to ${EXCEPTION_TRUST_COST + RUSH_TRUST_COST} Trust at first, then rising quickly`,
+          'The button shows the exact cost. Waiting until a finding is due costs a little extra.'
         ])
       ].join('');
       const pct = n => `<span class="font-mono text-red-300">${+(n * 100).toFixed(1)}%</span>`;
@@ -3348,10 +4317,10 @@
       document.getElementById('manual-mitigation').innerHTML =
         `When there is no fix yet, you can accept the risk with a <span class="font-mono text-emerald-300">mitigation plan</span>, such as a firewall rule or restricted access. It takes ${MITIGATION_COST} time, makes an attack through that flaw ${Math.round((1 - MITIGATION_RISK_MULTIPLIER) * 100)}% less likely, and keeps the price at ${EXCEPTION_TRUST_COST} Trust a sprint. Without a plan, the company trusts you less: ${NO_PLAN_TRUST_COST} more Trust every sprint until there is a fix. Once a fix exists, the plan is to apply it.`;
       document.getElementById('manual-requests').innerHTML =
-        `<span class="font-mono text-purple-300">Plan ahead.</span> Approvals take time in the real world, so you can request acceptance before a flaw is due. It costs nothing until the due date, then starts by itself. If you fix the flaw first, the request lapses. Approvers can review ${ACCEPTANCE_REVIEWS_PER_SPRINT} requests a sprint. Waiting until the flaw is due means a rushed acceptance, which costs ${RUSH_TRUST_COST} more Trust once, unless the flaw only just appeared or became urgent.`;
+        `<span class="font-mono text-purple-300">When to accept a risk.</span> There are two good reasons: there is no fix yet, or a finding is due and you have run out of time. In the first case, mitigate early. The exception then starts by itself if the deadline comes before the fix. In the second, the first sprint costs ${RUSH_TRUST_COST} extra Trust, unless the finding only just appeared or became urgent. When a fix arrives, the exception has lost its reason: you have that sprint and the next to apply it before the cost starts to rise. A finding with a fix and time to spare should be fixed, not excused.`;
       document.getElementById('manual-reintro').textContent = `${Math.round(BASE_REINTRO_CHANCE * 100)}%`;
       document.getElementById('manual-automation').innerHTML = AUTOMATION_TREE.map((t, i) => `<li>${i + 1}. ${t.name}: ${t.benefit}</li>`).join('');
-      document.getElementById('manual-training').innerHTML = TRAINING_TREE.map((t, i) => `<li>${i + 1}. ${t.name} (${t.cost} time): ${t.benefit}</li>`).join('');
+      document.getElementById('manual-training').innerHTML = TRAINING_TREE.map((t, i) => `<li>${i + 1}. ${t.name} (${t.cost / TRAINING_COST === 1 ? '1 session' : `${t.cost / TRAINING_COST} sessions`}): ${t.benefit}</li>`).join('');
       const share = n => `about ${Math.round(n * 100)}% of flaws`;
       document.getElementById('manual-origins').innerHTML = [
         ['Base image', share(ORIGIN_SHARE.image), 'Patch the container, or rebuild and deploy the image. Automation helps here.'],
